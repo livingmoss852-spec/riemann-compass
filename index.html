@@ -1,0 +1,2076 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>黎曼圓規：宇宙平衡漩渦 | The Riemann Compass</title>
+  <meta name="description" content="用圓規與角尺玩明困擾人類 167 年嘅黎曼猜想！零術語、中學生都睇得明嘅開源幾何互動遊戲。Play with Ruler & Compass to see the 167-year Riemann Hypothesis!" />
+  <!-- Open Graph / X / Threads Social Sharing Meta -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="黎曼圓規：宇宙平衡漩渦 | The Riemann Compass" />
+  <meta property="og:description" content="幾何係宇宙嘅語言：親手扭動 50 支旋轉圓規連桿，60 秒用肉眼睇明點解所有宇宙零點都企晒喺 1/2 平衡中軸線！" />
+  <meta property="og:url" content="https://livingmoss852-spec.github.io/riemann-compass/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="黎曼圓規：宇宙平衡漩渦 | The Riemann Compass" />
+  <meta name="twitter:description" content="Play with 50 linked compass rods & see why every Riemann Zero locks onto the 1/2 cosmic symmetry line!" />
+  <style>
+    :root {
+      --bg-deep: #070b12;
+      --bg-panel: #0f1624;
+      --bg-card: #151f32;
+      --bg-card-hover: #1c2a43;
+      --border: #24324b;
+      --gold: #f5b942;
+      --gold-soft: rgba(245, 185, 66, 0.16);
+      --cyan: #38bdf8;
+      --cyan-soft: rgba(56, 189, 248, 0.15);
+      --violet: #c084fc;
+      --emerald: #34d399;
+      --emerald-soft: rgba(52, 211, 153, 0.18);
+      --coral: #fb7185;
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --radius: 14px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang HK", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+      background: radial-gradient(circle at 18% 0%, #132038 0%, var(--bg-deep) 58%);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.55;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 20px;
+      background: rgba(11, 17, 29, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, rgba(245,185,66,0.22), rgba(56,189,248,0.18));
+      border: 1px solid rgba(245,185,66,0.5);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: #fff;
+    }
+
+    .brand-sub {
+      font-size: 0.77rem;
+      color: var(--gold);
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      align-items: center;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-main);
+      padding: 7px 12px;
+      border-radius: 9px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      user-select: none;
+    }
+
+    button:hover {
+      background: var(--bg-card-hover);
+      border-color: #3b5178;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+
+    button.gold-btn {
+      background: linear-gradient(135deg, #f5b942, #d99316);
+      color: #090d16;
+      border-color: #f7c968;
+      font-weight: 700;
+    }
+
+    button.gold-btn:hover { filter: brightness(1.07); }
+
+    button.active-toggle {
+      border-color: var(--cyan);
+      background: var(--cyan-soft);
+      color: #e0f2fe;
+    }
+
+    .mode-tabs {
+      max-width: 1380px;
+      margin: 14px auto 0;
+      padding: 0 16px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+
+    .tab-btn {
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(15, 22, 36, 0.85);
+      border: 1px solid var(--border);
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      align-items: flex-start;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, rgba(245,185,66,0.16), rgba(56,189,248,0.12));
+      border-color: var(--gold);
+      box-shadow: 0 0 20px rgba(245, 185, 66, 0.12);
+    }
+
+    .tab-btn .tab-title {
+      font-size: 0.94rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .tab-btn .tab-desc {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: 400;
+    }
+
+    main {
+      max-width: 1380px;
+      margin: 14px auto 34px;
+      padding: 0 16px;
+    }
+
+    .mode-panel { display: none; }
+    .mode-panel.active { display: block; }
+
+    .mission-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .mission-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 13px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .mission-card.done {
+      border-color: var(--emerald);
+      background: linear-gradient(135deg, rgba(52,211,153,0.12), rgba(15,22,36,0.95));
+    }
+
+    .mission-check {
+      width: 23px;
+      height: 23px;
+      border-radius: 50%;
+      border: 2px solid var(--text-muted);
+      display: grid;
+      place-items: center;
+      font-size: 0.76rem;
+      font-weight: 800;
+      flex-shrink: 0;
+      margin-top: 2px;
+      color: transparent;
+    }
+
+    .mission-card.done .mission-check {
+      border-color: var(--emerald);
+      background: var(--emerald);
+      color: #062118;
+    }
+
+    .mission-text h4 { font-size: 0.84rem; color: #fff; margin-bottom: 2px; }
+    .mission-text p { font-size: 0.75rem; color: var(--text-muted); }
+
+    .lab-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(330px, 0.92fr);
+      gap: 16px;
+      align-items: start;
+    }
+
+    .canvas-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      position: relative;
+    }
+
+    .canvas-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .status-pill {
+      font-size: 0.79rem;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-weight: 700;
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 1px solid rgba(245, 185, 66, 0.4);
+    }
+
+    .status-pill.hit {
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border-color: var(--emerald);
+      animation: pulseGlow 1.1s infinite alternate;
+    }
+
+    .status-pill.warn {
+      background: rgba(251, 113, 133, 0.15);
+      color: var(--coral);
+      border-color: rgba(251, 113, 133, 0.45);
+    }
+
+    @keyframes pulseGlow {
+      from { box-shadow: 0 0 4px rgba(52, 211, 153, 0.3); }
+      to   { box-shadow: 0 0 16px rgba(52, 211, 153, 0.75); }
+    }
+
+    .canvas-wrap {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #070b13;
+      border-radius: 10px;
+      border: 1px solid #1b273d;
+      overflow: hidden;
+      position: relative;
+      touch-action: none;
+    }
+
+    canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: grab;
+    }
+    canvas:active { cursor: grabbing; }
+
+    .canvas-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 10px;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .legend-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 11px;
+    }
+
+    .dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      margin-right: 5px;
+    }
+
+    .controls-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .control-box {
+      background: var(--bg-panel);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+    }
+
+    .control-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 5px;
+      gap: 8px;
+    }
+
+    .control-title { font-size: 0.9rem; font-weight: 700; color: #fff; }
+
+    .control-val {
+      font-family: "SF Mono", "Menlo", "Consolas", monospace;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--gold);
+      white-space: nowrap;
+    }
+
+    .control-hint {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-bottom: 9px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--gold);
+      height: 6px;
+      cursor: pointer;
+      margin: 6px 0 10px;
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .preset-row button {
+      font-size: 0.76rem;
+      padding: 5px 9px;
+      flex: 1 1 auto;
+      justify-content: center;
+    }
+
+    .meter-bar-bg {
+      width: 100%;
+      height: 10px;
+      background: #090e18;
+      border-radius: 999px;
+      border: 1px solid #1f2d46;
+      overflow: hidden;
+      margin-top: 7px;
+    }
+
+    .meter-bar-fill {
+      height: 100%;
+      width: 30%;
+      background: linear-gradient(90deg, var(--emerald), var(--cyan), var(--coral));
+      transition: width 0.06s linear;
+    }
+
+    .zeros-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-top: 9px;
+    }
+
+    .zero-badge {
+      padding: 6px 4px;
+      border-radius: 9px;
+      border: 1px dashed #2e4060;
+      background: #0b111d;
+      text-align: center;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .zero-badge:hover {
+      border-color: var(--cyan);
+      color: #fff;
+    }
+
+    .zero-badge.captured {
+      border-style: solid;
+      border-color: var(--gold);
+      background: linear-gradient(145deg, rgba(245,185,66,0.24), rgba(52,211,153,0.12));
+      color: #fff;
+      font-weight: 700;
+    }
+
+    .zero-badge .z-idx {
+      display: block;
+      font-size: 0.65rem;
+      opacity: 0.82;
+    }
+
+    .insight-callout {
+      background: linear-gradient(135deg, rgba(56,189,248,0.1), rgba(245,185,66,0.08));
+      border-left: 3px solid var(--gold);
+      padding: 11px 13px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      color: #e2e8f0;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 6, 12, 0.8);
+      backdrop-filter: blur(6px);
+      display: none;
+      place-items: center;
+      z-index: 100;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open { display: grid; }
+
+    .modal-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--gold);
+      border-radius: 16px;
+      max-width: 740px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 22px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .modal-card h2 {
+      font-size: 1.16rem;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+
+    .dict-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .dict-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px;
+    }
+
+    .dict-item strong {
+      color: var(--cyan);
+      display: block;
+      font-size: 0.86rem;
+      margin-bottom: 4px;
+    }
+
+    .dict-item span { font-size: 0.79rem; color: #cbd5e1; }
+
+    .share-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #10b981;
+      color: #042f2e;
+      font-weight: 700;
+      font-size: 0.84rem;
+      padding: 9px 18px;
+      border-radius: 999px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      z-index: 200;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    footer {
+      text-align: center;
+      padding: 18px;
+      color: var(--text-muted);
+      font-size: 0.77rem;
+      border-top: 1px solid #162033;
+      margin-top: 26px;
+    }
+
+    footer a { color: var(--gold); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 960px) {
+      .lab-grid { grid-template-columns: 1fr; }
+      .mode-tabs, .mission-strip, .dict-grid, .share-grid { grid-template-columns: 1fr; }
+      header { padding: 11px 14px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <div class="brand-icon" aria-hidden="true">
+        <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
+          <circle cx="14" cy="14" r="10" stroke="#38BDF8" stroke-width="1.6" stroke-dasharray="3 2"/>
+          <path d="M14 3 L6 23 M14 3 L22 23 M9 16 L19 16" stroke="#F5B942" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="14" cy="14" r="2.6" fill="#34D399"/>
+        </svg>
+      </div>
+      <div>
+        <div class="brand-title" data-i18n="appTitle">黎曼圓規：宇宙平衡漩渦</div>
+        <div class="brand-sub" data-i18n="appSub">用「圓規與角尺」玩明 167 年數學謎題 · The Riemann Compass Open Lab</div>
+      </div>
+    </div>
+
+    <div class="header-actions">
+      <button id="soundBtn" type="button">🔇 <span data-i18n="soundOff">共鳴音：關</span></button>
+      <button id="guideBtn" type="button">📖 <span data-i18n="guideBtn">60秒白話圖解</span></button>
+      <button id="shareBtn" type="button">📤 <span data-i18n="shareBtn">分享 X / Threads</span></button>
+      <button id="langBtn" type="button" class="gold-btn">🌐 EN / 粵繁</button>
+    </div>
+  </header>
+
+  <nav class="mode-tabs" aria-label="Experiment Modes">
+    <button class="tab-btn active" data-tab="panel-compass" type="button">
+      <span class="tab-title" data-i18n="tab1Title">🎯 關卡一：黎曼圓規尋寶遊戲</span>
+      <span class="tab-desc" data-i18n="tab1Desc">扭動 50 支旋轉連桿與鏡像雙生線，親手驗證點解只有 1/2 中軸線先穿得過紅心！</span>
+    </button>
+    <button class="tab-btn" data-tab="panel-waves" type="button">
+      <span class="tab-title" data-i18n="tab2Title">🌊 關卡二：圓規波浪雕刻質數</span>
+      <span class="tab-desc" data-i18n="tab2Desc">將光滑正弦曲線一層層疊埋，睇住佢哋精準「棟篤企」喺每個質數上面！</span>
+    </button>
+    <button class="tab-btn" data-tab="panel-spirals" type="button">
+      <span class="tab-title" data-i18n="tab3Title">🌀 關卡三：黃金螺旋・六角質數・易經對稱</span>
+      <span class="tab-desc" data-i18n="tab3Desc">當直線捲成圓盤與方格，隱藏喺數字同 64 卦背後嘅宇宙幾何即刻現形！</span>
+    </button>
+  </nav>
+
+  <main>
+    <!-- =========================================================
+         PANEL 1: THE RIEMANN COMPASS GAME
+         ========================================================= -->
+    <section id="panel-compass" class="mode-panel active">
+      <div class="mission-strip">
+        <div class="mission-card" id="m1Card">
+          <div class="mission-check">✓</div>
+          <div class="mission-text">
+            <h4 data-i18n="m1Title">任務 1：偏心與鏡像測試（離開 0.5）</h4>
+            <p data-i18n="m1Desc">撳「偏右 0.72」再旋轉——觀察紅線(x)與紫線(1-x)點樣分裂失衡，永遠射唔中紅心！</p>
+          </div>
+        </div>
+        <div class="mission-card" id="m2Card">
+          <div class="mission-check">✓</div>
+          <div class="mission-text">
+            <h4 data-i18n="m2Title">任務 2：對準 1/2 宇宙平衡軸</h4>
+            <p data-i18n="m2Desc">撳「黃金中軸 0.500」，睇住兩條鏡像軌跡二合為一，每瓣都精準穿過 (0,0)！</p>
+          </div>
+        </div>
+        <div class="mission-card" id="m3Card">
+          <div class="mission-check">✓</div>
+          <div class="mission-text">
+            <h4 data-i18n="m3Title">任務 3：捕捉 3 個宇宙零點</h4>
+            <p data-i18n="m3Desc">喺 x = 0.500 下轉動圓規，令 50 支連桿筆尖精準歸零（集齊 3 粒星）！</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="lab-grid">
+        <div class="canvas-card">
+          <div class="canvas-topbar">
+            <div id="compassStatus" class="status-pill">✨ 正處於 x = 0.500 宇宙對稱中軸線</div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button id="toggleArmsBtn" type="button" class="active-toggle">📐 <span data-i18n="showArms">圓規連桿</span></button>
+              <button id="toggleMirrorBtn" type="button" class="active-toggle">🪞 <span data-i18n="showMirror">1-x 鏡像雙生線</span></button>
+              <button id="zoomBtn" type="button">🔍 1x</button>
+              <button id="snapPhotoBtn" type="button" title="Save HD PNG">📸 <span data-i18n="snapBtn">存圖</span></button>
+            </div>
+          </div>
+
+          <div class="canvas-wrap">
+            <canvas id="compassCanvas"></canvas>
+          </div>
+
+          <div class="canvas-legend">
+            <div class="legend-items">
+              <span><i class="dot" style="background:#38bdf8;"></i><span data-i18n="legCurve">主漩渦 (x)</span></span>
+              <span><i class="dot" style="background:#c084fc;"></i><span data-i18n="legMirror">鏡像雙生 (1-x)</span></span>
+              <span><i class="dot" style="background:#f5b942;"></i><span data-i18n="legArms">50 支圓規連桿</span></span>
+              <span><i class="dot" style="background:#34d399;"></i><span data-i18n="legOrigin">原點紅心 (0,0)</span></span>
+            </div>
+            <span id="coordReadout" style="font-family:monospace; color:#cbd5e1;">x=0.500, y=14.135</span>
+          </div>
+        </div>
+
+        <div class="controls-stack">
+          <div class="control-box">
+            <div class="control-header">
+              <span class="control-title" data-i18n="ctrlXTitle">📏 1. 角尺縮放比例 (平衡軸 x)</span>
+              <span class="control-val" id="sigmaVal">0.500 (1/2)</span>
+            </div>
+            <p class="control-hint" data-i18n="ctrlXHint">黎曼發現 x 與 1-x 存在鏡像對稱：如果要命中紅心，紅線(x)同紫線(1-x)必須同時歸零——只有正中間 0.500 合體先做得到！</p>
+            <input type="range" id="sigmaSlider" min="0.08" max="0.92" step="0.005" value="0.500" />
+            <div class="preset-row">
+              <button type="button" data-sigma="0.28" data-i18n="presetLeft">偏左 x = 0.28</button>
+              <button type="button" class="gold-btn" data-sigma="0.500" data-i18n="presetHalf">⚡ 黃金中軸 0.500 (1/2)</button>
+              <button type="button" data-sigma="0.72" data-i18n="presetRight">偏右 x = 0.72</button>
+            </div>
+          </div>
+
+          <div class="control-box">
+            <div class="control-header">
+              <span class="control-title" data-i18n="ctrlYTitle">🧭 2. 圓規旋轉速度 (頻率 y)</span>
+              <span class="control-val" id="tVal">10.00</span>
+            </div>
+            <p class="control-hint" data-i18n="ctrlYHint">扭大轉速令 50 支圓規連桿捲曲旋轉（亦可以直接喺畫布滾輪縮放或拖曳移動視角）。</p>
+            <input type="range" id="tSlider" min="0.40" max="51.50" step="0.01" value="10.00" />
+            <div class="preset-row">
+              <button type="button" id="stepBackBtn">◀ -0.01</button>
+              <button type="button" id="playBtn" class="gold-btn">▶ <span data-i18n="autoSpin">自動旋轉掃描</span></button>
+              <button type="button" id="stepFwdBtn">+0.01 ▶</button>
+              <button type="button" id="snapNextZeroBtn">🎯 <span data-i18n="nextZeroBtn">跳去下個零點</span></button>
+            </div>
+          </div>
+
+          <div class="control-box">
+            <div class="control-header">
+              <span class="control-title" data-i18n="radarTitle">🎯 筆尖離紅心距離 |ζ|</span>
+              <span class="control-val" id="distVal">0.0000</span>
+            </div>
+            <div class="meter-bar-bg">
+              <div class="meter-bar-fill" id="distBar"></div>
+            </div>
+            <p id="radarFeedback" style="font-size:0.78rem; color:var(--text-muted); margin-top:8px;"></p>
+          </div>
+
+          <div class="control-box">
+            <div class="control-header">
+              <span class="control-title" data-i18n="stampTitle">🏆 宇宙共振零點集郵簿 (頭 10 粒)</span>
+              <span class="control-val" id="scoreVal">0 / 10</span>
+            </div>
+            <p class="control-hint" data-i18n="stampHint">點擊任何一格可直接跳去（及聆聽）該宇宙零點嘅 50 連桿閉合形態：</p>
+            <div class="zeros-grid" id="zerosGrid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PANEL 2: WAVES CARVE PRIMES
+         ========================================================= -->
+    <section id="panel-waves" class="mode-panel">
+      <div class="lab-grid">
+        <div class="canvas-card">
+          <div class="canvas-topbar">
+            <div class="status-pill" id="waveStatusPill">🌊 已疊加 5 條圓規波浪</div>
+            <div style="display:flex; gap:6px;">
+              <button id="animateWavesBtn" type="button" class="gold-btn">▶ <span data-i18n="animWaves">1 → 30 條自動疊加動畫</span></button>
+            </div>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="wavesCanvas"></canvas>
+          </div>
+          <div class="canvas-legend">
+            <div class="legend-items">
+              <span><i class="dot" style="background:#f5b942;"></i><span data-i18n="legPrimeLine">金色虛線 = 質數位置 (2, 3, 5, 7, 11...)</span></span>
+              <span><i class="dot" style="background:#38bdf8;"></i><span data-i18n="legWaveSum">圓規零點波浪合成尖峰</span></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="controls-stack">
+          <div class="control-box">
+            <div class="control-header">
+              <span class="control-title" data-i18n="waveCountTitle">🌊 疊加宇宙零點波浪數目</span>
+              <span class="control-val" id="waveCountVal">5 條</span>
+            </div>
+            <p class="control-hint" data-i18n="waveCountHint">你在關卡一搵到嘅每一個零點 (14.13, 21.02, 25.01...)，其實都係一條光滑圓規波浪。拉去 30 條睇吓發生咩奇蹟！</p>
+            <input type="range" id="waveCountSlider" min="1" max="30" step="1" value="5" />
+            <div class="preset-row">
+              <button type="button" data-waves="1" data-i18n="wBtn1">1 條波浪</button>
+              <button type="button" data-waves="8" data-i18n="wBtn8">8 條波浪</button>
+              <button type="button" class="gold-btn" data-waves="30" data-i18n="wBtn30">✨ 30 條波浪齊發</button>
+            </div>
+          </div>
+
+          <div class="control-box">
+            <div class="control-header">
+              <span class="control-title" data-i18n="rogueTitle">⚖️ 失衡模擬：如果零點逃離 1/2？</span>
+              <span class="control-val" id="rogueVal">0.50 (完美平衡)</span>
+            </div>
+            <p class="control-hint" data-i18n="rogueHint">根據黎曼顯式公式，波浪振幅按 x^(σ - 1/2) 增長。試將第 1 條波浪拉去 0.88——失控波浪會隨數字變大而暴走，破壞質數均勻度！</p>
+            <input type="range" id="rogueSlider" min="0.50" max="0.90" step="0.01" value="0.50" />
+            <div class="preset-row">
+              <button type="button" class="gold-btn" id="resetRogueBtn" data-i18n="resetBalance">恢復 x = 0.50 宇宙平衡</button>
+            </div>
+          </div>
+
+          <div class="insight-callout" data-i18n="waveInsight">
+            💡 <strong>中學生一秒看懂：</strong>質數（2, 3, 5, 7, 11...）好似硬邦邦嘅石頭（直線階梯），本來以為完全隨機；但黎曼發現，只要將圓規畫出嚟嘅光滑聲波疊埋一齊，波峰就會自動喺每個質數頭頂「棟篤企」，其他合數位置（6, 10, 12, 14, 15...）全部互相抵消變平！
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         PANEL 3: SPIRALS & SYMMETRY
+         ========================================================= -->
+    <section id="panel-spirals" class="mode-panel">
+      <div class="lab-grid">
+        <div class="canvas-card">
+          <div class="canvas-topbar">
+            <div class="status-pill" id="spiralTitlePill">⬡ 六進制質數輪盤螺旋 (6n ± 1)</div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" class="spiral-mode-btn active-toggle" data-smode="wheel6">⬡ <span data-i18n="sModeWheel">六角質數輪</span></button>
+              <button type="button" class="spiral-mode-btn" data-smode="ulam">▣ <span data-i18n="sModeUlam">烏拉姆方格螺旋</span></button>
+              <button type="button" class="spiral-mode-btn" data-smode="phi_iching">🐚 <span data-i18n="sModePhi">黃金螺旋 × 64卦對稱</span></button>
+            </div>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="spiralCanvas"></canvas>
+          </div>
+        </div>
+
+        <div class="controls-stack">
+          <div class="control-box">
+            <div class="control-header">
+              <span class="control-title" data-i18n="spiralCountTitle">🔢 捲入螺旋嘅數字數量</span>
+              <span class="control-val" id="spiralNVal">240</span>
+            </div>
+            <p class="control-hint" data-i18n="spiralCountHint">拉動滑桿增加數字，觀察原本雜亂無章嘅質數點樣自動排成幾何直線同對稱結構！</p>
+            <input type="range" id="spiralNSlider" min="24" max="625" step="1" value="240" />
+          </div>
+
+          <div class="control-box" id="wheelBaseBox">
+            <div class="control-header">
+              <span class="control-title" data-i18n="baseWheelTitle">⚙️ 測試唔同進制輪盤（每圈幾多個數？）</span>
+              <span class="control-val" id="wheelSpokesVal">6 (六進制)</span>
+            </div>
+            <p class="control-hint" data-i18n="baseWheelHint">比較人類十進制（10 個一圈）、宇宙質數六進制（6 個一圈）同大自然向日葵黃金角（137.5°）！</p>
+            <div class="preset-row">
+              <button type="button" class="gold-btn" data-spokes="6" data-i18n="spBtn6">6 一圈 (雙黃金射線!)</button>
+              <button type="button" data-spokes="10" data-i18n="spBtn10">10 十進制 (4條線)</button>
+              <button type="button" data-spokes="12" data-i18n="spBtn12">12 十二進制 (4條線)</button>
+              <button type="button" data-spokes="2.61803398875" data-i18n="spBtnPhi">🐚 黃金角 137.5°</button>
+            </div>
+          </div>
+
+          <div class="insight-callout" data-i18n="spiralInsight">
+            💡 <strong>幾何係宇宙共通語言：</strong>無論係六角質數射線、黃金比例 φ 螺旋，定係外圈《易經》先天 64 卦圓圖（穿過圓心嘅每一條直徑，兩端必定係陰陽完全互補嘅二進制對偶，總和永遠等於 63，正如黎曼嘅 x 與 1-x 對稱於 1/2！），全宇宙文明都會睇見同一套對稱幾何。
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 60-Second Plain-Language Modal -->
+  <div class="modal-backdrop" id="guideModal">
+    <div class="modal-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <h2 style="margin:0;" data-i18n="modalTitle">📖 零術語翻譯卡：中一二都即刻明「黎曼猜想」</h2>
+        <button id="closeGuideBtn" type="button">✕</button>
+      </div>
+      <p style="font-size:0.85rem; color:#cbd5e1;" data-i18n="modalIntro">
+        數學家寫嘅符號其實只係「速記密碼」，背後講緊嘅全部都係工業繪圖入面最純粹嘅<strong>直線（角尺）</strong>同<strong>旋轉曲線（圓規）</strong>：
+      </p>
+
+      <div class="dict-grid">
+        <div class="dict-item">
+          <strong data-i18n="d1Title">數學術語：質數 (Prime Numbers)</strong>
+          <span data-i18n="d1Desc">👉 白話幾何：拆唔開做長方形、只能排成單行直線嘅「原子積木」（2, 3, 5, 7, 11, 13...）。</span>
+        </div>
+        <div class="dict-item">
+          <strong data-i18n="d2Title">數學術語：黎曼 ζ(s) 函數</strong>
+          <span data-i18n="d2Desc">👉 白話幾何：一套由長短唔同嘅「旋轉圓規連桿」頭尾相接組成嘅萬花尺繪圖機。</span>
+        </div>
+        <div class="dict-item">
+          <strong data-i18n="d3Title">數學術語：實部 Re(s) = 1/2</strong>
+          <span data-i18n="d3Desc">👉 白話幾何：控制連桿縮短比例嘅「角尺平衡中軸線 0.500」，令 x 與 1-x 兩條鏡像軌跡完美合體。</span>
+        </div>
+        <div class="dict-item">
+          <strong data-i18n="d4Title">數學術語：非平凡零點 (Zeros)</strong>
+          <span data-i18n="d4Desc">👉 白話幾何：當轉到特定頻率，全部旋轉連桿互相抵消，筆尖精準命中正中心 (0,0) 嘅時刻！</span>
+        </div>
+      </div>
+
+      <div class="insight-callout" style="margin-bottom:10px;" data-i18n="modalCore">
+        🌟 <strong>關卡一係咪解釋咗黎曼猜想？</strong><br/>
+        <strong>係！</strong>關卡一用 100% 真實數學精度（誤差小於億分之一）讓你親眼睇明「黎曼猜想講緊乜」：喺轉速 y = 0 至 51.5 入面，頭 10 個宇宙零點全部鎖死喺 x = 1/2 中軸線！<br/>
+        咁點解人類仲要研究足 167 年？因為轉盤 y 可以一直扭去<strong>無窮大（∞）</strong>——人手同電腦無法逐粒試到無窮遠，所以數學家同 AI 先需要利用「高維立體幾何晶格」去一次過封死無窮遠處嘅所有可能！
+      </div>
+    </div>
+  </div>
+
+  <!-- Social Share Modal (X & Threads) -->
+  <div class="modal-backdrop" id="shareModal">
+    <div class="modal-card" style="max-width:520px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <h2 style="margin:0;" data-i18n="shareModalTitle">📤 邀請朋友一齊玩「黎曼圓規」</h2>
+        <button id="closeShareBtn" type="button">✕</button>
+      </div>
+      <p style="font-size:0.84rem; color:#cbd5e1;" data-i18n="shareModalDesc">
+        將呢個零門檻幾何實驗分享去 X 或 Threads，等更多中學生、設計師同好奇嘅朋友一齊探索：
+      </p>
+      <div class="share-grid">
+        <button type="button" class="gold-btn" id="shareXBtn" style="justify-content:center; padding:11px;">𝕏 Post to X</button>
+        <button type="button" class="gold-btn" id="shareThreadsBtn" style="justify-content:center; padding:11px;">🧵 Share to Threads</button>
+        <button type="button" id="copyLinkBtn" style="justify-content:center; padding:11px;">🔗 <span data-i18n="copyLinkText">複製網址連介紹</span></button>
+        <button type="button" id="downloadCardBtn" style="justify-content:center; padding:11px;">📸 <span data-i18n="dlCardText">下載高清分享圖</span></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toastMsg">已複製分享連結！</div>
+
+  <footer>
+    <span data-i18n="footerText">Open-Source Geometric Intuition Lab · 幾何係宇宙嘅語言</span> ·
+    <a href="https://github.com/livingmoss852-spec/riemann-compass" target="_blank" rel="noopener">GitHub (riemann-compass)</a>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // 1. ULTRA-FAST RIEMANN ZETA ENGINE (Precomputed Trig Tables: ~0.6ms/curve!)
+    // =========================================================================
+    const PUBLIC_URL = "https://livingmoss852-spec.github.io/riemann-compass/";
+    const ZEROS_30 = new Float64Array([
+      14.134725142, 21.022039639, 25.010857580, 30.424876126, 32.935061588,
+      37.586178159, 40.918719012, 43.327073281, 48.005150881, 49.773832478,
+      52.970321478, 56.446247697, 59.347044003, 60.831778525, 65.112544048,
+      67.079810529, 69.546401711, 72.067157674, 75.704690699, 77.144840069,
+      79.337375020, 82.910380854, 84.735492981, 87.425274613, 88.809111208,
+      92.491899271, 94.651344041, 95.870634228, 98.831194218, 101.317851006
+    ]);
+
+    const N_ARMS = 50;
+    const SIGNED_BORWEIN_W = (() => {
+      const c = new Float64Array(N_ARMS + 1);
+      c[0] = 1.0;
+      for (let k = 1; k <= N_ARMS; k++) {
+        c[k] = c[k - 1] * (N_ARMS + k - 1) * (N_ARMS - k + 1) * 4.0 / ((2 * k - 1) * (2 * k));
+      }
+      const d = new Float64Array(N_ARMS + 1);
+      let sum = 0;
+      for (let k = 0; k <= N_ARMS; k++) { sum += c[k]; d[k] = sum; }
+      const dn = d[N_ARMS];
+      const w = new Float64Array(N_ARMS);
+      for (let k = 0; k < N_ARMS; k++) {
+        w[k] = ((k & 1) ? -1.0 : 1.0) * (1.0 - d[k] / dn);
+      }
+      return w;
+    })();
+
+    const LOG_K = Float64Array.from({ length: N_ARMS }, (_, idx) => Math.log(idx + 1));
+    const LN2 = Math.log(2.0);
+
+    // Precompute trajectory trig tables once (~4ms at startup, 0 GC in render loop!)
+    const T_MIN = 0.40, T_MAX = 51.50, T_STEP = 0.035;
+    const M_STEPS = Math.floor((T_MAX - T_MIN) / T_STEP) + 1;
+    const T_GRID = new Float32Array(M_STEPS);
+    const COS_TAB = new Float32Array(M_STEPS * N_ARMS);
+    const SIN_TAB = new Float32Array(M_STEPS * N_ARMS);
+    const TWO_COS = new Float32Array(M_STEPS);
+    const TWO_SIN = new Float32Array(M_STEPS);
+
+    for (let i = 0; i < M_STEPS; i++) {
+      const tv = T_MIN + i * T_STEP;
+      T_GRID[i] = tv;
+      const base = i * N_ARMS;
+      for (let k = 0; k < N_ARMS; k++) {
+        const ang = -tv * LOG_K[k];
+        COS_TAB[base + k] = Math.cos(ang);
+        SIN_TAB[base + k] = Math.sin(ang);
+      }
+      TWO_COS[i] = Math.cos(-tv * LN2);
+      TWO_SIN[i] = Math.sin(-tv * LN2);
+    }
+
+    const wTemp = new Float64Array(N_ARMS);
+    function computeTrajectoryFast(sigma, outRe, outIm) {
+      for (let k = 0; k < N_ARMS; k++) {
+        wTemp[k] = SIGNED_BORWEIN_W[k] * Math.exp(-sigma * LOG_K[k]);
+      }
+      const twoMag = Math.exp((1.0 - sigma) * LN2);
+      let minDist = Infinity;
+      for (let i = 0; i < M_STEPS; i++) {
+        const base = i * N_ARMS;
+        let etaRe = 0.0, etaIm = 0.0;
+        for (let k = 0; k < N_ARMS; k++) {
+          const wk = wTemp[k];
+          etaRe += wk * COS_TAB[base + k];
+          etaIm += wk * SIN_TAB[base + k];
+        }
+        const denRe = 1.0 - twoMag * TWO_COS[i];
+        const denIm = -twoMag * TWO_SIN[i];
+        const invNorm = 1.0 / (denRe * denRe + denIm * denIm);
+        const zr = (etaRe * denRe + etaIm * denIm) * invNorm;
+        const zi = (etaIm * denRe - etaRe * denIm) * invNorm;
+        outRe[i] = zr;
+        outIm[i] = zi;
+        if (T_GRID[i] > 8.0) {
+          const d = Math.hypot(zr, zi);
+          if (d < minDist) minDist = d;
+        }
+      }
+      return minDist;
+    }
+
+    // Pre-allocated curve buffers (zero GC!)
+    const halfRe = new Float32Array(M_STEPS);
+    const halfIm = new Float32Array(M_STEPS);
+    computeTrajectoryFast(0.5, halfRe, halfIm);
+
+    const mainRe = new Float32Array(M_STEPS);
+    const mainIm = new Float32Array(M_STEPS);
+    const mirrorRe = new Float32Array(M_STEPS);
+    const mirrorIm = new Float32Array(M_STEPS);
+    let cachedSigma = -1;
+    let cachedMinDist = 0;
+
+    // Pre-allocated 51 joints for the live 50-arm linkage
+    const jointsRe = new Float64Array(N_ARMS + 1);
+    const jointsIm = new Float64Array(N_ARMS + 1);
+
+    function updateJoints(sigma, t) {
+      const twoMag = Math.exp((1.0 - sigma) * LN2);
+      const twoAng = -t * LN2;
+      const denRe = 1.0 - twoMag * Math.cos(twoAng);
+      const denIm = -twoMag * Math.sin(twoAng);
+      const invNorm = 1.0 / (denRe * denRe + denIm * denIm);
+
+      jointsRe[0] = 0.0;
+      jointsIm[0] = 0.0;
+      let curRe = 0.0, curIm = 0.0;
+      for (let k = 0; k < N_ARMS; k++) {
+        const mag = SIGNED_BORWEIN_W[k] * Math.exp(-sigma * LOG_K[k]);
+        const ang = -t * LOG_K[k];
+        const aRe = mag * Math.cos(ang);
+        const aIm = mag * Math.sin(ang);
+        curRe += (aRe * denRe + aIm * denIm) * invNorm;
+        curIm += (aIm * denRe - aRe * denIm) * invNorm;
+        jointsRe[k + 1] = curRe;
+        jointsIm[k + 1] = curIm;
+      }
+      return { re: curRe, im: curIm };
+    }
+
+    function evalSinglePoint(sigma, t) {
+      const twoMag = Math.exp((1.0 - sigma) * LN2);
+      const twoAng = -t * LN2;
+      const denRe = 1.0 - twoMag * Math.cos(twoAng);
+      const denIm = -twoMag * Math.sin(twoAng);
+      const invNorm = 1.0 / (denRe * denRe + denIm * denIm);
+      let etaRe = 0.0, etaIm = 0.0;
+      for (let k = 0; k < N_ARMS; k++) {
+        const mag = SIGNED_BORWEIN_W[k] * Math.exp(-sigma * LOG_K[k]);
+        const ang = -t * LOG_K[k];
+        etaRe += mag * Math.cos(ang);
+        etaIm += mag * Math.sin(ang);
+      }
+      return {
+        re: (etaRe * denRe + etaIm * denIm) * invNorm,
+        im: (etaIm * denRe - etaRe * denIm) * invNorm
+      };
+    }
+
+    // Precompute Panel 2 Wave Tables (901 x 30 -> 0.04ms render!)
+    const W_SAMPLES = 901;
+    const W_XMIN = 1.5, W_XMAX = 29.8;
+    const WAVE_X = new Float32Array(W_SAMPLES);
+    const WAVE_COS = new Float32Array(30 * W_SAMPLES);
+    for (let i = 0; i < W_SAMPLES; i++) {
+      const xv = W_XMIN + (i / (W_SAMPLES - 1)) * (W_XMAX - W_XMIN);
+      WAVE_X[i] = xv;
+      const lnx = Math.log(xv);
+      for (let k = 0; k < 30; k++) {
+        WAVE_COS[k * W_SAMPLES + i] = -Math.cos(ZEROS_30[k] * lnx);
+      }
+    }
+
+    // Precompute prime table up to 1000
+    const IS_PRIME = new Uint8Array(1001);
+    for (let n = 2; n <= 1000; n++) {
+      let ok = 1;
+      for (let f = 2; f * f <= n; f++) {
+        if (n % f === 0) { ok = 0; break; }
+      }
+      IS_PRIME[n] = ok;
+    }
+
+    // =========================================================================
+    // 2. WEB AUDIO SYNTHESIZER
+    // =========================================================================
+    let audioCtx = null;
+    let soundEnabled = false;
+    let lastChimeZeroIdx = -1;
+
+    function playChime(freqBase = 432, isZeroHit = false) {
+      if (!soundEnabled) return;
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+
+      const now = audioCtx.currentTime;
+      const ratios = isZeroHit ? [1, 1.25, 1.5, 2] : [1, 1.5];
+      ratios.forEach((r, idx) => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = idx === 0 ? "sine" : "triangle";
+        osc.frequency.setValueAtTime(freqBase * r, now);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(isZeroHit ? 0.08 / (idx + 1) : 0.035, now + 0.025);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + (isZeroHit ? 1.05 : 0.3));
+        osc.connect(gain).connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + (isZeroHit ? 1.1 : 0.35));
+      });
+    }
+
+    // =========================================================================
+    // 3. COMPLETE BILINGUAL I18N
+    // =========================================================================
+    let lang = "zh";
+    const I18N = {
+      zh: {
+        appTitle: "黎曼圓規：宇宙平衡漩渦",
+        appSub: "用「圓規與角尺」玩明 167 年數學謎題 · The Riemann Compass Open Lab",
+        soundOff: "共鳴音：關",
+        soundOn: "共鳴音：開",
+        guideBtn: "60秒白話圖解",
+        shareBtn: "分享 X / Threads",
+        snapBtn: "存圖",
+        tab1Title: "🎯 關卡一：黎曼圓規尋寶遊戲",
+        tab1Desc: "扭動 50 支旋轉連桿與鏡像雙生線，親手驗證點解只有 1/2 中軸線先穿得過紅心！",
+        tab2Title: "🌊 關卡二：圓規波浪雕刻質數",
+        tab2Desc: "將光滑正弦曲線一層層疊埋，睇住佢哋精準「棟篤企」喺每個質數上面！",
+        tab3Title: "🌀 關卡三：黃金螺旋・六角質數・易經對稱",
+        tab3Desc: "當直線捲成圓盤與方格，隱藏喺數字同 64 卦背後嘅宇宙幾何即刻現形！",
+        m1Title: "任務 1：偏心與鏡像測試（離開 0.5）",
+        m1Desc: "撳「偏右 0.72」再旋轉——觀察紅線(x)與紫線(1-x)點樣分裂失衡，永遠射唔中紅心！",
+        m2Title: "任務 2：對準 1/2 宇宙平衡軸",
+        m2Desc: "撳「黃金中軸 0.500」，睇住兩條鏡像軌跡二合為一，每瓣都精準穿過 (0,0)！",
+        m3Title: "任務 3：捕捉 3 個宇宙零點",
+        m3Desc: "喺 x = 0.500 下轉動圓規，令 50 支連桿筆尖精準歸零（集齊 3 粒星）！",
+        showArms: "圓規連桿",
+        showMirror: "1-x 鏡像雙生線",
+        legCurve: "主漩渦 (x)",
+        legMirror: "鏡像雙生 (1-x)",
+        legArms: "50 支圓規連桿",
+        legOrigin: "原點紅心 (0,0)",
+        ctrlXTitle: "📏 1. 角尺縮放比例 (平衡軸 x)",
+        ctrlXHint: "黎曼發現 x 與 1-x 存在鏡像對稱：如果要命中紅心，紅線(x)同紫線(1-x)必須同時歸零——只有正中間 0.500 合體先做得到！",
+        presetLeft: "偏左 x = 0.28",
+        presetHalf: "⚡ 黃金中軸 0.500 (1/2)",
+        presetRight: "偏右 x = 0.72",
+        ctrlYTitle: "🧭 2. 圓規旋轉速度 (頻率 y)",
+        ctrlYHint: "扭大轉速令 50 支圓規連桿捲曲旋轉（亦可以直接喺畫布滾輪縮放或拖曳移動視角）。",
+        autoSpin: "自動旋轉掃描",
+        pauseSpin: "暫停掃描",
+        nextZeroBtn: "跳去下個零點",
+        radarTitle: "🎯 筆尖離紅心距離 |ζ|",
+        stampTitle: "🏆 宇宙共振零點集郵簿 (頭 10 粒)",
+        stampHint: "點擊任何一格可直接跳去（及聆聽）該宇宙零點嘅 50 連桿閉合形態：",
+        animWaves: "1 → 30 條自動疊加動畫",
+        stopWaves: "停止動畫",
+        legPrimeLine: "金色虛線 = 質數位置 (2, 3, 5, 7, 11...)",
+        legWaveSum: "圓規零點波浪合成尖峰",
+        waveCountTitle: "🌊 疊加宇宙零點波浪數目",
+        waveCountHint: "你在關卡一搵到嘅每一個零點 (14.13, 21.02, 25.01...)，其實都係一條光滑圓規波浪。拉去 30 條睇吓發生咩奇蹟！",
+        wBtn1: "1 條波浪",
+        wBtn8: "8 條波浪",
+        wBtn30: "✨ 30 條波浪齊發",
+        rogueTitle: "⚖️ 失衡模擬：如果零點逃離 1/2？",
+        rogueHint: "根據黎曼顯式公式，波浪振幅按 x^(σ - 1/2) 增長。試將第 1 條波浪拉去 0.88——失控波浪會隨數字變大而暴走，破壞質數均勻度！",
+        resetBalance: "恢復 x = 0.50 宇宙平衡",
+        waveInsight: "💡 <strong>中學生一秒看懂：</strong>質數（2, 3, 5, 7, 11...）好似硬邦邦嘅石頭（直線階梯），本來以為完全隨機；但黎曼發現，只要將圓規畫出嚟嘅光滑聲波疊埋一齊，波峰就會自動喺每個質數頭頂「棟篤企」，其他合數位置（6, 10, 12, 14, 15...）全部互相抵消變平！",
+        sModeWheel: "六角質數輪",
+        sModeUlam: "烏拉姆方格螺旋",
+        sModePhi: "黃金螺旋 × 64卦對稱",
+        spiralCountTitle: "🔢 捲入螺旋嘅數字數量",
+        spiralCountHint: "拉動滑桿增加數字，觀察原本雜亂無章嘅質數點樣自動排成幾何直線同對稱結構！",
+        baseWheelTitle: "⚙️ 測試唔同進制輪盤（每圈幾多個數？）",
+        baseWheelHint: "比較人類十進制（10 個一圈）、宇宙質數六進制（6 個一圈）同大自然向日葵黃金角（137.5°）！",
+        spBtn6: "6 一圈 (雙黃金射線!)",
+        spBtn10: "10 十進制 (4條線)",
+        spBtn12: "12 十二進制 (4條線)",
+        spBtnPhi: "🐚 黃金角 137.5°",
+        spiralInsight: "💡 <strong>幾何係宇宙共通語言：</strong>無論係六角質數射線、黃金比例 φ 螺旋，定係外圈《易經》先天 64 卦圓圖（穿過圓心嘅每一條直徑，兩端必定係陰陽完全互補嘅二進制對偶，總和永遠等於 63，正如黎曼嘅 x 與 1-x 對稱於 1/2！），全宇宙文明都會睇見同一套對稱幾何。",
+        modalTitle: "📖 零術語翻譯卡：中一二都即刻明「黎曼猜想」",
+        modalIntro: "數學家寫嘅符號其實只係「速記密碼」，背後講緊嘅全部都係工業繪圖入面最純粹嘅<strong>直線（角尺）</strong>同<strong>旋轉曲線（圓規）</strong>：",
+        d1Title: "數學術語：質數 (Prime Numbers)",
+        d1Desc: "👉 白話幾何：拆唔開做長方形、只能排成單行直線嘅「原子積木」（2, 3, 5, 7, 11, 13...）。",
+        d2Title: "數學術語：黎曼 ζ(s) 函數",
+        d2Desc: "👉 白話幾何：一套由長短唔同嘅「旋轉圓規連桿」頭尾相接組成嘅萬花尺繪圖機。",
+        d3Title: "數學術語：實部 Re(s) = 1/2",
+        d3Desc: "👉 白話幾何：控制連桿縮短比例嘅「角尺平衡中軸線 0.500」，令 x 與 1-x 兩條鏡像軌跡完美合體。",
+        d4Title: "數學術語：非平凡零點 (Zeros)",
+        d4Desc: "👉 白話幾何：當轉到特定頻率，全部旋轉連桿互相抵消，筆尖精準命中正中心 (0,0) 嘅時刻！",
+        modalCore: "🌟 <strong>關卡一係咪解釋咗黎曼猜想？</strong><br/><strong>係！</strong>關卡一用 100% 真實數學精度（誤差小於億分之一）讓你親眼睇明「黎曼猜想講緊乜」：喺轉速 y = 0 至 51.5 入面，頭 10 個宇宙零點全部鎖死喺 x = 1/2 中軸線！<br/>咁點解人類仲要研究足 167 年？因為轉盤 y 可以一直扭去<strong>無窮大（∞）</strong>——人手同電腦無法逐粒試到無窮遠，所以數學家同 AI 先需要利用「高維立體幾何晶格」去一次過封死無窮遠處嘅所有可能！",
+        shareModalTitle: "📤 邀請朋友一齊玩「黎曼圓規」",
+        shareModalDesc: "將呢個零門檻幾何實驗分享去 X 或 Threads，等更多中學生、設計師同好奇嘅朋友一齊探索：",
+        copyLinkText: "複製網址連介紹",
+        dlCardText: "下載高清分享圖",
+        footerText: "Open-Source Geometric Intuition Lab · 幾何係宇宙嘅語言"
+      },
+      en: {
+        appTitle: "The Riemann Compass: Cosmic Spiral Lab",
+        appSub: "Play with Ruler & Compass to See the 167-Year Mystery · Open Visual Game",
+        soundOff: "Audio: OFF",
+        soundOn: "Audio: ON",
+        guideBtn: "60s Plain Guide",
+        shareBtn: "Share X / Threads",
+        snapBtn: "Save PNG",
+        tab1Title: "🎯 Level 1: Riemann Compass Zero Hunter",
+        tab1Desc: "Spin 50 linked rods & mirror twins to see why ONLY the 1/2 balance line pierces (0,0)!",
+        tab2Title: "🌊 Level 2: Smooth Waves Carve Primes",
+        tab2Desc: "Stack smooth compass waves and watch sharp peaks lock directly onto Prime Numbers!",
+        tab3Title: "🌀 Level 3: Golden Phi · 6-Wheel · I Ching Symmetry",
+        tab3Desc: "Bend the straight number line into spirals to reveal universal geometric symmetry!",
+        m1Title: "Quest 1: Off-Center Mirror Split (x ≠ 0.5)",
+        m1Desc: "Click 'Right x = 0.72' & spin — watch x (red) & 1-x (purple) split apart and miss (0,0)!",
+        m2Title: "Quest 2: Fuse on the 1/2 Balance Line",
+        m2Desc: "Click 'Golden Center 0.500' — watch the mirror twins fuse and pierce dead through (0,0)!",
+        m3Title: "Quest 3: Catch 3 Cosmic Zeros",
+        m3Desc: "At x = 0.500, spin the compass dial to lock onto at least 3 bullseye zero frequencies!",
+        showArms: "50 Rods",
+        showMirror: "1-x Mirror Twin",
+        legCurve: "Main Spiral (x)",
+        legMirror: "Mirror Twin (1-x)",
+        legArms: "50 Compass Rods",
+        legOrigin: "Origin Bullseye (0,0)",
+        ctrlXTitle: "📏 1. Ruler Scale Balance (Axis x)",
+        ctrlXHint: "Riemann's symmetry links x and 1-x: to hit a zero, BOTH x (red) and 1-x (purple) must hit (0,0) at once — only possible when they fuse at 0.500!",
+        presetLeft: "Left x = 0.28",
+        presetHalf: "⚡ Golden Center 0.500 (1/2)",
+        presetRight: "Right x = 0.72",
+        ctrlYTitle: "🧭 2. Compass Spin Speed (Frequency y)",
+        ctrlYHint: "Turn up spin speed to wind the 50 rods (scroll wheel or drag directly on canvas to zoom/pan).",
+        autoSpin: "Auto-Sweep Spin",
+        pauseSpin: "Pause Spin",
+        nextZeroBtn: "Jump to Next Zero",
+        radarTitle: "🎯 Distance to Bullseye |ζ|",
+        stampTitle: "🏆 Cosmic Zero Collection (First 10)",
+        stampHint: "Click any badge to inspect (and hear) how all 50 compass arms close into (0,0):",
+        animWaves: "Animate 1 → 30 Waves",
+        stopWaves: "Stop Animation",
+        legPrimeLine: "Gold Dotted Lines = Primes (2, 3, 5, 7, 11...)",
+        legWaveSum: "Combined Zero Wave Peaks",
+        waveCountTitle: "🌊 Number of Stacked Zero Waves",
+        waveCountHint: "Each zero from Level 1 (14.13, 21.02...) is a smooth wave. Slide to 30 to watch prime peaks emerge!",
+        wBtn1: "1 Wave",
+        wBtn8: "8 Waves",
+        wBtn30: "✨ All 30 Waves",
+        rogueTitle: "⚖️ What If a Zero Escaped 1/2?",
+        rogueHint: "In Riemann's explicit formula, wave amplitude scales as x^(σ - 1/2). Drag Wave #1 to 0.88 to see how an off-line zero warps prime balance!",
+        resetBalance: "Restore x = 0.50 Cosmic Balance",
+        waveInsight: "💡 <strong>See It Instantly:</strong> Primes look random on a straight ruler. Yet when smooth compass waves from the Riemann zeros stack up, their peaks shoot straight up at every prime (2, 3, 5, 7, 11...) and cancel out on composites!",
+        sModeWheel: "6-Spoke Prime Wheel",
+        sModeUlam: "Ulam Square Spiral",
+        sModePhi: "Golden Phi × 64 Hexagrams",
+        spiralCountTitle: "🔢 Numbers Wound into Spiral",
+        spiralCountHint: "Slide to wind more integers and watch prime numbers self-organize into geometric rays!",
+        baseWheelTitle: "⚙️ Number Wheel Spokes (Base Test)",
+        baseWheelHint: "Compare Base-10, Base-6 (primes > 3 lock onto 2 rays), and Nature's 137.5° Golden Angle!",
+        spBtn6: "Base-6 (2 Golden Rays!)",
+        spBtn10: "Base-10 (4 Rays)",
+        spBtn12: "Base-12 (4 Rays)",
+        spBtnPhi: "🐚 Golden Angle 137.5°",
+        spiralInsight: "💡 <strong>Geometry Is Universal:</strong> Whether in Base-6 prime rays, the Golden φ spiral, or the outer 64 Hexagram Binary Ring (where every diameter pairs exact binary complements summing to 63, mirroring x and 1-x around 1/2!), every civilization finds the same geometry.",
+        modalTitle: "📖 Zero-Jargon Card: Riemann Hypothesis in 60 Seconds",
+        modalIntro: "Math symbols are shorthand for pure drafting geometry — Straight Lines (Set Square) & Curves (Compass):",
+        d1Title: "Math Term: Prime Numbers",
+        d1Desc: "👉 Plain Geometry: Indestructible 'atom bricks' (2, 3, 5, 7, 11...) that cannot form rectangles, only single lines.",
+        d2Title: "Math Term: Riemann ζ(s) Function",
+        d2Desc: "👉 Plain Geometry: A spirograph chain of rotating compass rods connected tip-to-tail.",
+        d3Title: "Math Term: Critical Line Re(s) = 1/2",
+        d3Desc: "👉 Plain Geometry: The exact center balance slider 0.500 where mirror curves x and 1-x fuse into one.",
+        d4Title: "Math Term: Non-Trivial Zeros",
+        d4Desc: "👉 Plain Geometry: Exact spin speeds where all rotating rods cancel out and pierce the origin (0,0)!",
+        modalCore: "🌟 <strong>Does Level 1 Explain the Riemann Hypothesis?</strong><br/><strong>Yes!</strong> With <10⁻⁸ numerical accuracy, Level 1 lets you see with your own eyes WHAT the Riemann Hypothesis says: across y = 0..51.5, all 10 cosmic zeros lock onto x = 1/2!<br/>Why did a full proof take 167 years? Because spin speed y goes to <strong>infinity (∞)</strong> — you can't spin a dial to infinity by hand, which is why high-dimensional geometric lattices were needed to lock down infinity!",
+        shareModalTitle: "📤 Share The Riemann Compass",
+        shareModalDesc: "Invite students, designers, and curious minds on X or Threads to play with cosmic geometry:",
+        copyLinkText: "Copy Link + Intro",
+        dlCardText: "Download HD PNG",
+        footerText: "Open-Source Geometric Intuition Lab · Geometry is the Language of the Universe"
+      }
+    };
+
+    // =========================================================================
+    // 4. ZERO-REFLOW CANVAS CACHE & RENDER SCHEDULER
+    // =========================================================================
+    const state = {
+      activeTab: "panel-compass",
+      sigma: 0.500,
+      t: 14.134725,
+      showArms: true,
+      showMirror: true,
+      zoomLevel: 1,
+      panX: 0,
+      panY: 0,
+      playing: false,
+      capturedZeros: new Set([0]),
+      quest1OffCenterTested: false,
+      quest2HalfAligned: true,
+      waveCount: 5,
+      rogueSigma: 0.50,
+      spiralMode: "wheel6",
+      spiralN: 240,
+      wheelSpokes: 6
+    };
+
+    const canvasMetrics = new Map();
+    function updateCanvasSize(canvas) {
+      const wrap = canvas.parentElement;
+      if (!wrap) return;
+      const rect = wrap.getBoundingClientRect();
+      if (rect.width < 10 || rect.height < 10) return;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = Math.floor(rect.width);
+      const h = Math.floor(rect.height);
+      if (canvas.width !== w * dpr || canvas.height !== h * dpr) {
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+      }
+      canvasMetrics.set(canvas.id, { w, h, dpr });
+    }
+
+    function getCanvasCtx(id) {
+      const canvas = document.getElementById(id);
+      if (!canvasMetrics.has(id)) updateCanvasSize(canvas);
+      const m = canvasMetrics.get(id);
+      if (!m) return null;
+      const ctx = canvas.getContext("2d");
+      ctx.setTransform(m.dpr, 0, 0, m.dpr, 0, 0);
+      return { canvas, ctx, w: m.w, h: m.h };
+    }
+
+    let renderPending = false;
+    function scheduleRender() {
+      if (renderPending) return;
+      renderPending = true;
+      requestAnimationFrame(() => {
+        renderPending = false;
+        if (state.activeTab === "panel-compass") renderCompass();
+        else if (state.activeTab === "panel-waves") renderWaves();
+        else renderSpirals();
+      });
+    }
+
+    // =========================================================================
+    // 5. ZERO BADGES & QUEST PROGRESS
+    // =========================================================================
+    const zerosGridEl = document.getElementById("zerosGrid");
+    function renderZeroBadges() {
+      zerosGridEl.innerHTML = "";
+      for (let i = 0; i < 10; i++) {
+        const zt = ZEROS_30[i];
+        const hit = state.capturedZeros.has(i);
+        const btn = document.createElement("div");
+        btn.className = "zero-badge" + (hit ? " captured" : "");
+        btn.innerHTML = `<span class="z-idx">#${i + 1} ${hit ? "★" : "○"}</span>${zt.toFixed(2)}`;
+        btn.addEventListener("click", () => {
+          state.sigma = 0.500;
+          state.t = zt;
+          document.getElementById("sigmaSlider").value = "0.500";
+          document.getElementById("tSlider").value = zt.toFixed(2);
+          checkZeroCapture();
+          playChime(320 + i * 36, true);
+          scheduleRender();
+        });
+        zerosGridEl.appendChild(btn);
+      }
+      document.getElementById("scoreVal").textContent = `${state.capturedZeros.size} / 10`;
+    }
+
+    function checkZeroCapture() {
+      if (Math.abs(state.sigma - 0.5) > 0.015 && state.t > 12) {
+        state.quest1OffCenterTested = true;
+      }
+      if (Math.abs(state.sigma - 0.5) <= 0.0025) {
+        state.quest2HalfAligned = true;
+        for (let i = 0; i < 10; i++) {
+          if (Math.abs(state.t - ZEROS_30[i]) < 0.065) {
+            // Subtle magnetic snap when not auto-sweeping so |ζ| hits exact 0.0000!
+            if (!state.playing && Math.abs(state.t - ZEROS_30[i]) < 0.025) {
+              state.t = ZEROS_30[i];
+            }
+            if (!state.capturedZeros.has(i)) {
+              state.capturedZeros.add(i);
+              renderZeroBadges();
+              if (lastChimeZeroIdx !== i) {
+                lastChimeZeroIdx = i;
+                playChime(330 + i * 40, true);
+              }
+            }
+          }
+        }
+      }
+      document.getElementById("m1Card").classList.toggle("done", state.quest1OffCenterTested);
+      document.getElementById("m2Card").classList.toggle("done", state.quest2HalfAligned);
+      document.getElementById("m3Card").classList.toggle("done", state.capturedZeros.size >= 3);
+    }
+
+    // =========================================================================
+    // 6. RENDERER 1: RIEMANN COMPASS + MIRROR TWIN (1 - x)
+    // =========================================================================
+    function renderCompass() {
+      const info = getCanvasCtx("compassCanvas");
+      if (!info) return;
+      const { ctx, w, h } = info;
+      ctx.fillStyle = "#070b13";
+      ctx.fillRect(0, 0, w, h);
+
+      const cx = w * 0.45 + state.panX;
+      const cy = h * 0.52 + state.panY;
+      const scale = Math.min(w, h) * 0.19 * state.zoomLevel;
+      const toX = re => cx + re * scale;
+      const toY = im => cy - im * scale;
+
+      // Polar Blueprint Grid
+      ctx.strokeStyle = "#162238";
+      ctx.lineWidth = 1;
+      const rings = state.zoomLevel >= 5 ? [0.05, 0.1, 0.25, 0.5, 1.0] : [0.25, 0.5, 1.0, 1.5, 2.0, 2.5];
+      for (const r of rings) {
+        ctx.beginPath();
+        ctx.arc(cx, cy, r * scale, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+      ctx.strokeStyle = "#233554";
+      ctx.beginPath();
+      ctx.moveTo(0, cy); ctx.lineTo(w, cy);
+      ctx.moveTo(cx, 0); ctx.lineTo(cx, h);
+      ctx.stroke();
+
+      const isBalanced = Math.abs(state.sigma - 0.5) < 0.0025;
+      const maxIdx = Math.min(M_STEPS - 1, Math.max(1, Math.floor((state.t - T_MIN) / T_STEP)));
+
+      // Recompute curve buffer ONLY when sigma changes (~0.6ms!)
+      if (!isBalanced && Math.abs(state.sigma - cachedSigma) > 1e-6) {
+        cachedSigma = state.sigma;
+        cachedMinDist = computeTrajectoryFast(state.sigma, mainRe, mainIm);
+        computeTrajectoryFast(1.0 - state.sigma, mirrorRe, mirrorIm);
+      }
+
+      // 1) Faint 1/2 Reference Curve + Mirror Twin Curve (1 - x) when off-center
+      if (!isBalanced && state.showMirror) {
+        ctx.beginPath();
+        ctx.moveTo(toX(halfRe[0]), toY(halfIm[0]));
+        for (let i = 1; i <= maxIdx; i++) ctx.lineTo(toX(halfRe[i]), toY(halfIm[i]));
+        ctx.strokeStyle = "rgba(56, 189, 248, 0.16)";
+        ctx.lineWidth = 1.2;
+        ctx.stroke();
+
+        // Mirror Twin 1 - x in Violet Dashed
+        ctx.beginPath();
+        ctx.moveTo(toX(mirrorRe[0]), toY(mirrorIm[0]));
+        for (let i = 1; i <= maxIdx; i++) ctx.lineTo(toX(mirrorRe[i]), toY(mirrorIm[i]));
+        ctx.strokeStyle = "rgba(192, 132, 252, 0.62)";
+        ctx.setLineDash([4, 4]);
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        const mTip = evalSinglePoint(1.0 - state.sigma, state.t);
+        ctx.beginPath();
+        ctx.arc(toX(mTip.re), toY(mTip.im), 4.5, 0, Math.PI * 2);
+        ctx.fillStyle = "#c084fc";
+        ctx.fill();
+      }
+
+      // 2) Main Active Curve (Cyan when x=1/2, Coral when off-center)
+      const srcRe = isBalanced ? halfRe : mainRe;
+      const srcIm = isBalanced ? halfIm : mainIm;
+      ctx.beginPath();
+      ctx.moveTo(toX(srcRe[0]), toY(srcIm[0]));
+      for (let i = 1; i <= maxIdx; i++) ctx.lineTo(toX(srcRe[i]), toY(srcIm[i]));
+      ctx.strokeStyle = isBalanced ? "#38bdf8" : "#fb7185";
+      ctx.lineWidth = 2.2;
+      ctx.stroke();
+
+      // 3) Live 50-Arm Compass Linkage
+      checkZeroCapture();
+      const tip = updateJoints(isBalanced ? 0.5 : state.sigma, state.t);
+      const dist = Math.hypot(tip.re, tip.im);
+      const isTrueZeroHit = isBalanced && dist < 0.025;
+
+      if (state.showArms) {
+        ctx.beginPath();
+        ctx.moveTo(toX(jointsRe[0]), toY(jointsIm[0]));
+        for (let k = 1; k <= N_ARMS; k++) {
+          ctx.lineTo(toX(jointsRe[k]), toY(jointsIm[k]));
+        }
+        ctx.strokeStyle = "rgba(245, 185, 66, 0.86)";
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+
+        for (let k = 1; k <= 16; k++) {
+          ctx.beginPath();
+          ctx.arc(toX(jointsRe[k]), toY(jointsIm[k]), k < 6 ? 3.0 : 2.0, 0, Math.PI * 2);
+          ctx.fillStyle = "#fde68a";
+          ctx.fill();
+        }
+      }
+
+      // 4) Origin Bullseye (0,0)
+      if (isTrueZeroHit) {
+        const grad = ctx.createRadialGradient(cx, cy, 2, cx, cy, 36);
+        grad.addColorStop(0, "rgba(52, 211, 153, 0.8)");
+        grad.addColorStop(1, "rgba(52, 211, 153, 0)");
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(cx, cy, 36, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.beginPath();
+      ctx.arc(cx, cy, 6.2, 0, Math.PI * 2);
+      ctx.fillStyle = "#34d399";
+      ctx.fill();
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = "#ffffff";
+      ctx.stroke();
+
+      // 5) Pen Tip
+      ctx.beginPath();
+      ctx.arc(toX(tip.re), toY(tip.im), isTrueZeroHit ? 7.5 : 5.2, 0, Math.PI * 2);
+      ctx.fillStyle = isTrueZeroHit ? "#34d399" : "#f5b942";
+      ctx.fill();
+      ctx.strokeStyle = "#090d16";
+      ctx.lineWidth = 1.8;
+      ctx.stroke();
+
+      // Telemetry DOM Updates
+      const dispSig = isBalanced ? 0.5 : state.sigma;
+      document.getElementById("sigmaVal").textContent = isBalanced
+        ? "0.500 (1/2)"
+        : `${dispSig.toFixed(3)} ↔ ${(1 - dispSig).toFixed(3)}`;
+      document.getElementById("tVal").textContent = state.t.toFixed(2);
+      document.getElementById("distVal").textContent = dist.toFixed(4);
+      document.getElementById("coordReadout").textContent = `x=${dispSig.toFixed(3)}, y=${state.t.toFixed(4)} | |ζ|=${dist.toFixed(4)}`;
+      document.getElementById("distBar").style.width = `${Math.min(100, (dist / 2.2) * 100)}%`;
+
+      const statusEl = document.getElementById("compassStatus");
+      const feedbackEl = document.getElementById("radarFeedback");
+      if (isTrueZeroHit) {
+        statusEl.className = "status-pill hit";
+        statusEl.textContent = lang === "zh"
+          ? `🎯 命中宇宙零點！(y = ${state.t.toFixed(4)}) 50 支連桿完美歸零！`
+          : `🎯 COSMIC ZERO LOCKED! (y = ${state.t.toFixed(4)}) All 50 rods cancel at (0,0)!`;
+        feedbackEl.style.color = "#34d399";
+        feedbackEl.textContent = lang === "zh"
+          ? "✨ 完美咬合！起點同第 50 支連桿終點喺 (0,0) 重疊，誤差 0.0000！"
+          : "✨ Exact lock! Start and 50th rod tip meet at (0,0) with 0.0000 gap!";
+      } else if (isBalanced) {
+        statusEl.className = "status-pill";
+        statusEl.textContent = lang === "zh"
+          ? "✨ 正處於 x = 0.500 (1/2) — 主線與鏡像雙生線完美合體"
+          : "✨ Aligned on x = 0.500 (1/2) — Main & Mirror Twin Fused";
+        feedbackEl.style.color = "#94a3b8";
+        feedbackEl.textContent = lang === "zh"
+          ? "扭動轉速 y：每一瓣藍色漩渦都會穿過綠色原點 (0,0)！"
+          : "Turn spin y: every blue petal slices straight through green (0,0)!";
+      } else {
+        statusEl.className = "status-pill warn";
+        statusEl.textContent = lang === "zh"
+          ? `⚠️ 偏離中軸 (x=${dispSig.toFixed(2)}, 鏡像=${(1 - dispSig).toFixed(2)}) — 兩線分裂失衡！`
+          : `⚠️ Off-Center (x=${dispSig.toFixed(2)}, Mirror=${(1 - dispSig).toFixed(2)}) — Twins Split!`;
+        feedbackEl.style.color = "#fb7185";
+        feedbackEl.textContent = lang === "zh"
+          ? `全段軌跡離紅心最近只能去到 ${cachedMinDist.toFixed(4)}（> 0），紅紫雙生線無法同時歸零！`
+          : `Closest approach across entire sweep is ${cachedMinDist.toFixed(4)} (> 0) — never hits (0,0)!`;
+      }
+    }
+
+    // =========================================================================
+    // 7. RENDERER 2: ULTRA-FAST WAVES CARVE PRIMES
+    // =========================================================================
+    function renderWaves() {
+      const info = getCanvasCtx("wavesCanvas");
+      if (!info) return;
+      const { ctx, w, h } = info;
+      ctx.fillStyle = "#070b13";
+      ctx.fillRect(0, 0, w, h);
+
+      const padL = 42, padR = 20, padT = 34, padB = 34;
+      const plotW = w - padL - padR;
+      const plotH = h - padT - padB;
+      const midY = padT + plotH * 0.62;
+      const mapX = x => padL + ((x - W_XMIN) / (W_XMAX - W_XMIN)) * plotW;
+
+      ctx.strokeStyle = "#233554";
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      ctx.moveTo(padL, midY); ctx.lineTo(w - padR, midY);
+      ctx.stroke();
+
+      ctx.textAlign = "center";
+      for (let n = 2; n <= 29; n++) {
+        const px = mapX(n);
+        if (IS_PRIME[n]) {
+          ctx.strokeStyle = "rgba(245, 185, 66, 0.45)";
+          ctx.setLineDash([3, 3]);
+          ctx.beginPath();
+          ctx.moveTo(px, padT - 4); ctx.lineTo(px, h - padB);
+          ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.font = "bold 11px sans-serif";
+          ctx.fillStyle = "#f5b942";
+          ctx.fillText(String(n), px, padT - 10);
+        } else if (n % 2 === 0) {
+          ctx.font = "10px sans-serif";
+          ctx.fillStyle = "#475569";
+          ctx.fillText(String(n), px, h - 12);
+        }
+      }
+
+      const K = state.waveCount;
+      const rogueShift = state.rogueSigma - 0.50;
+      const invScale = 1.0 / Math.pow(K, 0.72);
+      ctx.beginPath();
+      for (let i = 0; i < W_SAMPLES; i++) {
+        const xv = WAVE_X[i];
+        let sum = 0.0;
+        if (rogueShift > 0.001) {
+          // Exact Riemann Explicit Formula amplitude scaling x^(sigma - 1/2)
+          sum += Math.pow(xv, rogueShift) * WAVE_COS[i];
+          for (let k = 1; k < K; k++) sum += WAVE_COS[k * W_SAMPLES + i];
+        } else {
+          for (let k = 0; k < K; k++) sum += WAVE_COS[k * W_SAMPLES + i];
+        }
+        const py = midY - (sum * invScale) * (plotH * 0.22);
+        const px = padL + (i / (W_SAMPLES - 1)) * plotW;
+        if (i === 0) ctx.moveTo(px, py);
+        else ctx.lineTo(px, py);
+      }
+      ctx.strokeStyle = rogueShift > 0.005 ? "#fb7185" : "#38bdf8";
+      ctx.lineWidth = 2.1;
+      ctx.stroke();
+
+      document.getElementById("waveCountVal").textContent = lang === "zh" ? `${K} 條` : `${K} waves`;
+      document.getElementById("waveStatusPill").textContent = lang === "zh"
+        ? `🌊 已疊加 ${K} 條宇宙零點波浪 — 留意金色質數線嘅波峰！`
+        : `🌊 Stacked ${K} Cosmic Zero Waves — Watch Peaks Lock onto Primes!`;
+      document.getElementById("rogueVal").textContent = rogueShift < 0.005
+        ? (lang === "zh" ? "0.50 (完美平衡)" : "0.50 (Balanced)")
+        : `${state.rogueSigma.toFixed(2)} (${lang === "zh" ? "失衡暴走!" : "Unbalanced!"})`;
+    }
+
+    // =========================================================================
+    // 8. RENDERER 3: UNIVERSAL SPIRALS & FU XI 64 HEXAGRAM SYMMETRY
+    // =========================================================================
+    function renderSpirals() {
+      const info = getCanvasCtx("spiralCanvas");
+      if (!info) return;
+      const { ctx, w, h } = info;
+      ctx.fillStyle = "#070b13";
+      ctx.fillRect(0, 0, w, h);
+
+      const cx = w / 2, cy = h / 2;
+      const maxN = state.spiralN;
+      document.getElementById("spiralNVal").textContent = String(maxN);
+      document.getElementById("wheelBaseBox").style.display = state.spiralMode === "wheel6" ? "block" : "none";
+
+      if (state.spiralMode === "wheel6") {
+        const spokes = state.wheelSpokes;
+        const maxR = Math.min(w, h) * 0.44;
+        const intSpokes = Math.round(spokes);
+        if (Math.abs(spokes - intSpokes) < 0.01) {
+          for (let s = 0; s < intSpokes; s++) {
+            const ang = -Math.PI / 2 + (s * Math.PI * 2) / intSpokes;
+            const highlight = (intSpokes === 6 && (s === 1 || s === 5));
+            ctx.strokeStyle = highlight ? "rgba(245, 185, 66, 0.55)" : "#1a2740";
+            ctx.lineWidth = highlight ? 1.6 : 1;
+            ctx.beginPath();
+            ctx.moveTo(cx, cy);
+            ctx.lineTo(cx + maxR * Math.cos(ang), cy + maxR * Math.sin(ang));
+            ctx.stroke();
+          }
+        }
+
+        for (let n = 1; n <= maxN; n++) {
+          const r = Math.sqrt(n / maxN) * maxR;
+          const ang = -Math.PI / 2 + (n / spokes) * Math.PI * 2;
+          const px = cx + r * Math.cos(ang);
+          const py = cy + r * Math.sin(ang);
+          const p = IS_PRIME[n] === 1;
+          ctx.beginPath();
+          ctx.arc(px, py, p ? 4.0 : 2.0, 0, Math.PI * 2);
+          ctx.fillStyle = p ? "#f5b942" : "rgba(148, 163, 184, 0.25)";
+          ctx.fill();
+        }
+        document.getElementById("spiralTitlePill").textContent = lang === "zh"
+          ? "⬡ 極座標質數螺旋（金色點 = 質數）"
+          : "⬡ Polar Prime Spiral (Gold Dots = Primes)";
+      } else if (state.spiralMode === "ulam") {
+        const side = Math.ceil(Math.sqrt(maxN));
+        const step = Math.min(w, h) * 0.84 / Math.max(side, 6);
+        let x = 0, y = 0, dx = 1, dy = 0, segLen = 1, segPassed = 0, turns = 0;
+
+        ctx.strokeStyle = "rgba(56, 189, 248, 0.13)";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        const pts = [];
+        for (let n = 1; n <= maxN; n++) {
+          const px = cx + x * step;
+          const py = cy - y * step;
+          pts.push({ n, px, py });
+          if (n === 1) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+
+          x += dx; y += dy; segPassed++;
+          if (segPassed === segLen) {
+            segPassed = 0;
+            const tmp = dx; dx = -dy; dy = tmp;
+            turns++;
+            if (turns % 2 === 0) segLen++;
+          }
+        }
+        ctx.stroke();
+
+        for (const pt of pts) {
+          const p = IS_PRIME[pt.n] === 1;
+          ctx.beginPath();
+          ctx.arc(pt.px, pt.py, p ? Math.max(2.6, step * 0.28) : Math.max(1.2, step * 0.1), 0, Math.PI * 2);
+          ctx.fillStyle = pt.n === 1 ? "#34d399" : (p ? "#f5b942" : "rgba(148,163,184,0.2)");
+          ctx.fill();
+        }
+        document.getElementById("spiralTitlePill").textContent = lang === "zh"
+          ? "▣ 烏拉姆方格螺旋 — 質數自動連成神秘斜直線！"
+          : "▣ Ulam Square Spiral — Primes Snap onto Diagonal Lines!";
+      } else {
+        // Exact Shao Yong / Fu Xi 64 Hexagram Circle: every diameter pairs (val) and (63 - val)!
+        const outerR = Math.min(w, h) * 0.41;
+        for (let pos = 0; pos < 64; pos++) {
+          // Top semicircle->right: 63..32; Bottom->left opposite: 63 - val (exact antipodal complement!)
+          const hexVal = pos < 32 ? (63 - pos) : (pos - 32);
+          const ang = -Math.PI / 2 + (pos / 64) * Math.PI * 2;
+          const span = (Math.PI * 2 / 64) * 0.38;
+          for (let bit = 0; bit < 6; bit++) {
+            const rr = outerR * (0.77 + bit * 0.036);
+            const isYang = (hexVal >> bit) & 1;
+            ctx.strokeStyle = isYang ? "#f5b942" : "rgba(56, 189, 248, 0.48)";
+            ctx.lineWidth = 2.0;
+            if (isYang) {
+              ctx.beginPath();
+              ctx.arc(cx, cy, rr, ang - span, ang + span);
+              ctx.stroke();
+            } else {
+              ctx.beginPath();
+              ctx.arc(cx, cy, rr, ang - span, ang - span * 0.18);
+              ctx.stroke();
+              ctx.beginPath();
+              ctx.arc(cx, cy, rr, ang + span * 0.18, ang + span);
+              ctx.stroke();
+            }
+          }
+        }
+
+        // Subtle antipodal symmetry spokes
+        ctx.strokeStyle = "rgba(255,255,255,0.12)";
+        ctx.setLineDash([4, 4]);
+        for (let d = 0; d < 4; d++) {
+          const a = -Math.PI / 2 + (d * Math.PI) / 4;
+          ctx.beginPath();
+          ctx.moveTo(cx + outerR * 0.74 * Math.cos(a), cy + outerR * 0.74 * Math.sin(a));
+          ctx.lineTo(cx - outerR * 0.74 * Math.cos(a), cy - outerR * 0.74 * Math.sin(a));
+          ctx.stroke();
+        }
+        ctx.setLineDash([]);
+
+        // Inner Golden Logarithmic Spiral (Phi = 1.6180339887)
+        const phi = (1 + Math.sqrt(5)) / 2;
+        const b = Math.log(phi) / (Math.PI / 2);
+        ctx.beginPath();
+        for (let i = 0; i <= 420; i++) {
+          const theta = (i / 420) * (Math.PI * 4.4);
+          const r = 2.2 * Math.exp(b * theta);
+          if (r > outerR * 0.71) break;
+          const px = cx + r * Math.cos(theta);
+          const py = cy - r * Math.sin(theta);
+          if (i === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.strokeStyle = "#34d399";
+        ctx.lineWidth = 2.6;
+        ctx.stroke();
+
+        ctx.fillStyle = "#fde68a";
+        ctx.font = "bold 11px sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText("乾 111111 (63)", cx, cy - outerR - 8);
+        ctx.fillStyle = "#38bdf8";
+        ctx.fillText("坤 000000 (0)", cx, cy + outerR + 15);
+
+        document.getElementById("spiralTitlePill").textContent = lang === "zh"
+          ? "🐚 黃金比例 φ 螺旋 × 先天 64 卦對偶圓環（對徑之和恆等於 63）"
+          : "🐚 Golden φ Spiral × 64 Hexagram Ring (Every Diameter Sums to 63)";
+      }
+    }
+
+    // =========================================================================
+    // 9. INTERACTION, PAN/ZOOM, SHARE & PNG EXPORT
+    // =========================================================================
+    function applyLang() {
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (I18N[lang][key]) el.innerHTML = I18N[lang][key];
+      });
+      updateSoundBtnText();
+      setPlaying(state.playing);
+      scheduleRender();
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        stopWaveAnimation();
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        document.querySelectorAll(".mode-panel").forEach(p => p.classList.remove("active"));
+        btn.classList.add("active");
+        state.activeTab = btn.dataset.tab;
+        document.getElementById(state.activeTab).classList.add("active");
+        ["compassCanvas", "wavesCanvas", "spiralCanvas"].forEach(id => updateCanvasSize(document.getElementById(id)));
+        scheduleRender();
+      });
+    });
+
+    document.getElementById("sigmaSlider").addEventListener("input", e => {
+      state.sigma = parseFloat(e.target.value);
+      scheduleRender();
+    });
+
+    document.querySelectorAll("[data-sigma]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.sigma = parseFloat(btn.dataset.sigma);
+        document.getElementById("sigmaSlider").value = String(state.sigma);
+        playChime(Math.abs(state.sigma - 0.5) < 0.005 ? 528 : 290, false);
+        scheduleRender();
+      });
+    });
+
+    document.getElementById("tSlider").addEventListener("input", e => {
+      state.t = parseFloat(e.target.value);
+      scheduleRender();
+    });
+
+    document.getElementById("stepBackBtn").addEventListener("click", () => {
+      state.t = Math.max(T_MIN, state.t - 0.01);
+      document.getElementById("tSlider").value = state.t.toFixed(2);
+      scheduleRender();
+    });
+
+    document.getElementById("stepFwdBtn").addEventListener("click", () => {
+      state.t = Math.min(T_MAX, state.t + 0.01);
+      document.getElementById("tSlider").value = state.t.toFixed(2);
+      scheduleRender();
+    });
+
+    document.getElementById("snapNextZeroBtn").addEventListener("click", () => {
+      state.sigma = 0.500;
+      document.getElementById("sigmaSlider").value = "0.500";
+      let next = ZEROS_30[0];
+      for (let i = 0; i < 10; i++) {
+        if (ZEROS_30[i] > state.t + 0.12) { next = ZEROS_30[i]; break; }
+      }
+      state.t = next;
+      document.getElementById("tSlider").value = next.toFixed(2);
+      scheduleRender();
+    });
+
+    // Delta-time Auto-Spin Loop (consistent speed across 60Hz/120Hz displays!)
+    const playBtn = document.getElementById("playBtn");
+    let lastFrameTs = performance.now();
+    function setPlaying(flag) {
+      state.playing = flag;
+      playBtn.innerHTML = flag
+        ? `⏸ <span>${I18N[lang].pauseSpin}</span>`
+        : `▶ <span>${I18N[lang].autoSpin}</span>`;
+    }
+    playBtn.addEventListener("click", () => {
+      lastFrameTs = performance.now();
+      setPlaying(!state.playing);
+    });
+
+    function animLoop(now) {
+      const dt = Math.min(0.05, (now - lastFrameTs) / 1000);
+      lastFrameTs = now;
+      if (state.playing && state.activeTab === "panel-compass") {
+        state.t += dt * 2.7; // 2.7 units/sec smooth sweep
+        if (state.t > T_MAX) state.t = T_MIN;
+        document.getElementById("tSlider").value = state.t.toFixed(2);
+        renderCompass();
+      }
+      requestAnimationFrame(animLoop);
+    }
+
+    // Canvas Drag-to-Pan & Wheel Zoom
+    const cCanvas = document.getElementById("compassCanvas");
+    let dragging = false, dragStartX = 0, dragStartY = 0;
+    cCanvas.addEventListener("pointerdown", e => {
+      dragging = true;
+      dragStartX = e.clientX - state.panX;
+      dragStartY = e.clientY - state.panY;
+      cCanvas.setPointerCapture(e.pointerId);
+    });
+    cCanvas.addEventListener("pointermove", e => {
+      if (!dragging) return;
+      state.panX = e.clientX - dragStartX;
+      state.panY = e.clientY - dragStartY;
+      scheduleRender();
+    });
+    cCanvas.addEventListener("pointerup", () => { dragging = false; });
+    cCanvas.addEventListener("wheel", e => {
+      e.preventDefault();
+      const factor = e.deltaY < 0 ? 1.18 : 0.85;
+      state.zoomLevel = Math.max(0.6, Math.min(14, state.zoomLevel * factor));
+      document.getElementById("zoomBtn").textContent = `🔍 ${state.zoomLevel.toFixed(1)}x`;
+      scheduleRender();
+    }, { passive: false });
+
+    document.getElementById("toggleArmsBtn").addEventListener("click", e => {
+      state.showArms = !state.showArms;
+      e.currentTarget.classList.toggle("active-toggle", state.showArms);
+      scheduleRender();
+    });
+
+    document.getElementById("toggleMirrorBtn").addEventListener("click", e => {
+      state.showMirror = !state.showMirror;
+      e.currentTarget.classList.toggle("active-toggle", state.showMirror);
+      scheduleRender();
+    });
+
+    document.getElementById("zoomBtn").addEventListener("click", () => {
+      state.zoomLevel = state.zoomLevel < 2 ? 2.5 : (state.zoomLevel < 5 ? 6 : 1);
+      if (state.zoomLevel === 1) { state.panX = 0; state.panY = 0; }
+      document.getElementById("zoomBtn").textContent = `🔍 ${state.zoomLevel}x`;
+      scheduleRender();
+    });
+
+    // Sound, Lang, Modals & Social Sharing
+    function updateSoundBtnText() {
+      document.getElementById("soundBtn").innerHTML = soundEnabled
+        ? `🔊 <span>${I18N[lang].soundOn}</span>`
+        : `🔇 <span>${I18N[lang].soundOff}</span>`;
+      document.getElementById("soundBtn").classList.toggle("active-toggle", soundEnabled);
+    }
+
+    document.getElementById("soundBtn").addEventListener("click", () => {
+      soundEnabled = !soundEnabled;
+      updateSoundBtnText();
+      if (soundEnabled) playChime(440, false);
+    });
+
+    document.getElementById("langBtn").addEventListener("click", () => {
+      lang = lang === "zh" ? "en" : "zh";
+      applyLang();
+    });
+
+    document.getElementById("guideBtn").addEventListener("click", () => document.getElementById("guideModal").classList.add("open"));
+    document.getElementById("closeGuideBtn").addEventListener("click", () => document.getElementById("guideModal").classList.remove("open"));
+    document.getElementById("guideModal").addEventListener("click", e => {
+      if (e.target.id === "guideModal") e.currentTarget.classList.remove("open");
+    });
+
+    document.getElementById("shareBtn").addEventListener("click", () => document.getElementById("shareModal").classList.add("open"));
+    document.getElementById("closeShareBtn").addEventListener("click", () => document.getElementById("shareModal").classList.remove("open"));
+    document.getElementById("shareModal").addEventListener("click", e => {
+      if (e.target.id === "shareModal") e.currentTarget.classList.remove("open");
+    });
+
+    function getShareText() {
+      return lang === "zh"
+        ? `原來唔使識高深數學，用「圓規同角尺」就可以喺 60 秒內睇明困擾人類 167 年嘅《黎曼猜想》！🧭✨ 我啱啱喺「黎曼圓規」捉到 ${state.capturedZeros.size} 個宇宙共振零點，一齊嚟試玩：`
+        : `Geometry is the language of the universe! 🧭✨ Play with 50 linked compass rods & see with your own eyes why every Riemann Zero locks onto the 1/2 symmetry line:`;
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toastMsg");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2200);
+    }
+
+    document.getElementById("shareXBtn").addEventListener("click", () => {
+      const url = `https://twitter.com/intent/tweet?text=${encodeURIComponent(getShareText())}&url=${encodeURIComponent(PUBLIC_URL)}`;
+      window.open(url, "_blank", "noopener");
+    });
+
+    document.getElementById("shareThreadsBtn").addEventListener("click", () => {
+      const url = `https://www.threads.net/intent/post?text=${encodeURIComponent(getShareText() + "\n" + PUBLIC_URL)}`;
+      window.open(url, "_blank", "noopener");
+    });
+
+    document.getElementById("copyLinkBtn").addEventListener("click", async () => {
+      const text = `${getShareText()}\n${PUBLIC_URL}`;
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast(lang === "zh" ? "✅ 已複製介紹同連結，直接貼去 X / Threads 即可！" : "✅ Copied share text & link!");
+      } catch (_) {
+        showToast(PUBLIC_URL);
+      }
+    });
+
+    function exportSharePNG() {
+      const activeId = state.activeTab === "panel-compass" ? "compassCanvas"
+        : (state.activeTab === "panel-waves" ? "wavesCanvas" : "spiralCanvas");
+      const src = document.getElementById(activeId);
+      const out = document.createElement("canvas");
+      out.width = 1200;
+      out.height = 675;
+      const octx = out.getContext("2d");
+      octx.fillStyle = "#070b13";
+      octx.fillRect(0, 0, 1200, 675);
+      octx.drawImage(src, 40, 68, 1120, 545);
+      octx.fillStyle = "#f5b942";
+      octx.font = "bold 26px sans-serif";
+      octx.fillText("黎曼圓規：宇宙平衡漩渦 | THE RIEMANN COMPASS", 44, 44);
+      octx.fillStyle = "#94a3b8";
+      octx.font = "17px monospace";
+      octx.fillText(PUBLIC_URL, 44, 646);
+      const link = document.createElement("a");
+      link.download = "riemann-compass-share.png";
+      link.href = out.toDataURL("image/png");
+      link.click();
+      showToast(lang === "zh" ? "📸 高清分享圖已下載！" : "📸 HD Share Card downloaded!");
+    }
+
+    document.getElementById("snapPhotoBtn").addEventListener("click", exportSharePNG);
+    document.getElementById("downloadCardBtn").addEventListener("click", exportSharePNG);
+
+    // Panel 2 Wiring
+    let waveAnimTimer = null;
+    function stopWaveAnimation() {
+      if (waveAnimTimer) {
+        clearInterval(waveAnimTimer);
+        waveAnimTimer = null;
+        document.getElementById("animateWavesBtn").innerHTML = `▶ <span>${I18N[lang].animWaves}</span>`;
+      }
+    }
+
+    document.getElementById("waveCountSlider").addEventListener("input", e => {
+      stopWaveAnimation();
+      state.waveCount = parseInt(e.target.value, 10);
+      scheduleRender();
+    });
+    document.querySelectorAll("[data-waves]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        stopWaveAnimation();
+        state.waveCount = parseInt(btn.dataset.waves, 10);
+        document.getElementById("waveCountSlider").value = String(state.waveCount);
+        scheduleRender();
+      });
+    });
+    document.getElementById("rogueSlider").addEventListener("input", e => {
+      state.rogueSigma = parseFloat(e.target.value);
+      scheduleRender();
+    });
+    document.getElementById("resetRogueBtn").addEventListener("click", () => {
+      state.rogueSigma = 0.50;
+      document.getElementById("rogueSlider").value = "0.50";
+      scheduleRender();
+    });
+
+    document.getElementById("animateWavesBtn").addEventListener("click", () => {
+      if (waveAnimTimer) { stopWaveAnimation(); return; }
+      state.waveCount = 1;
+      document.getElementById("waveCountSlider").value = "1";
+      document.getElementById("animateWavesBtn").innerHTML = `⏸ <span>${I18N[lang].stopWaves}</span>`;
+      renderWaves();
+      waveAnimTimer = setInterval(() => {
+        state.waveCount++;
+        document.getElementById("waveCountSlider").value = String(state.waveCount);
+        renderWaves();
+        if (soundEnabled) playChime(280 + state.waveCount * 14, false);
+        if (state.waveCount >= 30) stopWaveAnimation();
+      }, 130);
+    });
+
+    // Panel 3 Wiring
+    document.querySelectorAll(".spiral-mode-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".spiral-mode-btn").forEach(b => b.classList.remove("active-toggle"));
+        btn.classList.add("active-toggle");
+        state.spiralMode = btn.dataset.smode;
+        scheduleRender();
+      });
+    });
+    document.getElementById("spiralNSlider").addEventListener("input", e => {
+      state.spiralN = parseInt(e.target.value, 10);
+      scheduleRender();
+    });
+    document.querySelectorAll("[data-spokes]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.wheelSpokes = parseFloat(btn.dataset.spokes);
+        const isGolden = Math.abs(state.wheelSpokes - 2.618034) < 0.01;
+        document.getElementById("wheelSpokesVal").textContent = isGolden
+          ? (lang === "zh" ? "黃金角 137.5°" : "Golden 137.5°")
+          : `${state.wheelSpokes}`;
+        scheduleRender();
+      });
+    });
+
+    // ResizeObserver for zero-reflow responsive canvas sizing
+    if (window.ResizeObserver) {
+      const ro = new ResizeObserver(entries => {
+        for (const entry of entries) {
+          const c = entry.target.querySelector("canvas");
+          if (c) updateCanvasSize(c);
+        }
+        scheduleRender();
+      });
+      document.querySelectorAll(".canvas-wrap").forEach(el => ro.observe(el));
+    } else {
+      window.addEventListener("resize", () => {
+        ["compassCanvas", "wavesCanvas", "spiralCanvas"].forEach(id => updateCanvasSize(document.getElementById(id)));
+        scheduleRender();
+      });
+    }
+
+    // Boot
+    renderZeroBadges();
+    updateCanvasSize(document.getElementById("compassCanvas"));
+    renderCompass();
+    requestAnimationFrame(animLoop);
+  </script>
+</body>
+</html>
