@@ -778,10 +778,10 @@
         <div class="controls-stack">
           <div class="control-box">
             <div class="control-header">
-              <span class="control-title" data-i18n="spiralCountTitle">🔢 捲入螺旋嘅數字數量</span>
+              <span class="control-title" id="spiralCountTitleEl" data-i18n="spiralCountTitle">🔢 捲入螺旋嘅數字數量</span>
               <span class="control-val" id="spiralNVal">240</span>
             </div>
-            <p class="control-hint" data-i18n="spiralCountHint">拉動滑桿增加數字，觀察原本雜亂無章嘅質數點樣自動排成幾何直線同對稱結構！</p>
+            <p class="control-hint" id="spiralCountHintEl" data-i18n="spiralCountHint">拉動滑桿增加數字，觀察原本雜亂無章嘅質數點樣自動排成幾何直線同對稱結構！</p>
             <input type="range" id="spiralNSlider" min="24" max="625" step="1" value="240" />
           </div>
 
@@ -796,6 +796,22 @@
               <button type="button" data-spokes="10" data-i18n="spBtn10">10 十進制 (4條線)</button>
               <button type="button" data-spokes="12" data-i18n="spBtn12">12 十二進制 (4條線)</button>
               <button type="button" data-spokes="2.61803398875" data-i18n="spBtnPhi">🐚 黃金角 137.5°</button>
+            </div>
+          </div>
+
+          <div class="control-box" id="phiControlBox" style="display:none;">
+            <div class="control-header">
+              <span class="control-title" data-i18n="phiBoxTitle">☯️ 實時對徑二進制互補 (x 與 1-x 鏡像)</span>
+              <span class="control-val" id="phiSumBadge">63 = 63</span>
+            </div>
+            <p id="phiPairReadout" style="font-family:monospace; font-size:0.84rem; color:#e2e8f0; margin-bottom:10px; line-height:1.6;">
+              陽面: 111111 (63) ◀── 圓心 ──▶ 陰面: 000000 (0)
+            </p>
+            <div class="preset-row">
+              <button type="button" class="gold-btn" id="phiPlayBtn">▶ <span data-i18n="phiAutoBtn">自動旋轉對稱軸</span></button>
+              <button type="button" data-phipos="0" data-i18n="phiPresetQian">乾63 ↔ 坤0</button>
+              <button type="button" data-phipos="21" data-i18n="phiPresetAlt">陰陽交錯 42 ↔ 21</button>
+              <button type="button" data-phipos="31" data-i18n="phiPresetMid">中軸 32 ↔ 31</button>
             </div>
           </div>
 
@@ -1136,6 +1152,14 @@
         spBtn10: "10 十進制 (4條線)",
         spBtn12: "12 十二進制 (4條線)",
         spBtnPhi: "🐚 黃金角 137.5°",
+        phiSliderTitle: "🐚 旋轉黃金螺旋 × 掃描 64 卦對稱軸",
+        phiSliderHint: "拉動滑桿（或直接喺圓環上拖曳）旋轉黃金比例 φ 螺旋同激光對稱軸，實時檢驗每一對陰陽互補卦！",
+        phiBoxTitle: "☯️ 實時對徑二進制互補 (x 與 1-x 鏡像)",
+        phiAutoBtn: "自動旋轉對稱軸",
+        phiStopBtn: "暫停旋轉",
+        phiPresetQian: "乾63 ↔ 坤0",
+        phiPresetAlt: "陰陽交錯 42 ↔ 21",
+        phiPresetMid: "中軸 32 ↔ 31",
         spiralInsight: "💡 <strong>幾何係宇宙共通語言：</strong>無論係六角質數射線、黃金比例 φ 螺旋，定係外圈《易經》先天 64 卦圓圖（穿過圓心嘅每一條直徑，兩端必定係陰陽完全互補嘅二進制對偶，總和永遠等於 63，正如黎曼嘅 x 與 1-x 對稱於 1/2！），全宇宙文明都會睇見同一套對稱幾何。",
         modalTitle: "📖 零術語翻譯卡：中一二都即刻明「黎曼猜想」",
         modalIntro: "數學家寫嘅符號其實只係「速記密碼」，背後講緊嘅全部都係工業繪圖入面最純粹嘅<strong>直線（角尺）</strong>同<strong>旋轉曲線（圓規）</strong>：",
@@ -1217,6 +1241,14 @@
         spBtn10: "Base-10 (4 Rays)",
         spBtn12: "Base-12 (4 Rays)",
         spBtnPhi: "🐚 Golden Angle 137.5°",
+        phiSliderTitle: "🐚 Spin Golden φ Spiral × 64 Hexagram Axis",
+        phiSliderHint: "Drag the slider (or drag right on the ring) to rotate the Golden Spiral & symmetry beam across every binary mirror pair!",
+        phiBoxTitle: "☯️ Live Antipodal Binary Mirror (x & 1-x)",
+        phiAutoBtn: "Auto-Spin Axis",
+        phiStopBtn: "Pause Spin",
+        phiPresetQian: "63 ↔ 0",
+        phiPresetAlt: "Alt 42 ↔ 21",
+        phiPresetMid: "Mid 32 ↔ 31",
         spiralInsight: "💡 <strong>Geometry Is Universal:</strong> Whether in Base-6 prime rays, the Golden φ spiral, or the outer 64 Hexagram Binary Ring (where every diameter pairs exact binary complements summing to 63, mirroring x and 1-x around 1/2!), every civilization finds the same geometry.",
         modalTitle: "📖 Zero-Jargon Card: Riemann Hypothesis in 60 Seconds",
         modalIntro: "Math symbols are shorthand for pure drafting geometry — Straight Lines (Set Square) & Curves (Compass):",
@@ -1257,7 +1289,9 @@
       rogueSigma: 0.50,
       spiralMode: "wheel6",
       spiralN: 240,
-      wheelSpokes: 6
+      wheelSpokes: 6,
+      phiPos: 0,
+      phiPlaying: false
     };
 
     const canvasMetrics = new Map();
@@ -1599,6 +1633,31 @@
     // =========================================================================
     // 8. RENDERER 3: UNIVERSAL SPIRALS & FU XI 64 HEXAGRAM SYMMETRY
     // =========================================================================
+    function syncSpiralSliderUI() {
+      const slider = document.getElementById("spiralNSlider");
+      const titleEl = document.getElementById("spiralCountTitleEl");
+      const hintEl = document.getElementById("spiralCountHintEl");
+      const isPhi = state.spiralMode === "phi_iching";
+      document.getElementById("wheelBaseBox").style.display = state.spiralMode === "wheel6" ? "block" : "none";
+      document.getElementById("phiControlBox").style.display = isPhi ? "block" : "none";
+
+      if (isPhi) {
+        slider.min = "0";
+        slider.max = "63";
+        slider.step = "0.25";
+        slider.value = String(state.phiPos % 64);
+        titleEl.textContent = I18N[lang].phiSliderTitle;
+        hintEl.textContent = I18N[lang].phiSliderHint;
+      } else {
+        slider.min = "24";
+        slider.max = "625";
+        slider.step = "1";
+        slider.value = String(state.spiralN);
+        titleEl.textContent = I18N[lang].spiralCountTitle;
+        hintEl.textContent = I18N[lang].spiralCountHint;
+      }
+    }
+
     function renderSpirals() {
       const info = getCanvasCtx("spiralCanvas");
       if (!info) return;
@@ -1608,10 +1667,11 @@
 
       const cx = w / 2, cy = h / 2;
       const maxN = state.spiralN;
-      document.getElementById("spiralNVal").textContent = String(maxN);
       document.getElementById("wheelBaseBox").style.display = state.spiralMode === "wheel6" ? "block" : "none";
+      document.getElementById("phiControlBox").style.display = state.spiralMode === "phi_iching" ? "block" : "none";
 
       if (state.spiralMode === "wheel6") {
+        document.getElementById("spiralNVal").textContent = String(maxN);
         const spokes = state.wheelSpokes;
         const maxR = Math.min(w, h) * 0.44;
         const intSpokes = Math.round(spokes);
@@ -1643,6 +1703,7 @@
           ? "⬡ 極座標質數螺旋（金色點 = 質數）"
           : "⬡ Polar Prime Spiral (Gold Dots = Primes)";
       } else if (state.spiralMode === "ulam") {
+        document.getElementById("spiralNVal").textContent = String(maxN);
         const side = Math.ceil(Math.sqrt(maxN));
         const step = Math.min(w, h) * 0.84 / Math.max(side, 6);
         let x = 0, y = 0, dx = 1, dy = 0, segLen = 1, segPassed = 0, turns = 0;
@@ -1679,72 +1740,166 @@
           ? "▣ 烏拉姆方格螺旋 — 質數自動連成神秘斜直線！"
           : "▣ Ulam Square Spiral — Primes Snap onto Diagonal Lines!";
       } else {
-        // Exact Shao Yong / Fu Xi 64 Hexagram Circle: every diameter pairs (val) and (63 - val)!
-        const outerR = Math.min(w, h) * 0.41;
+        // Interactive Golden Ratio φ Spiral × Shao Yong / Fu Xi 64 Hexagram Antipodal Ring
+        const outerR = Math.min(w, h) * 0.40;
+        const posFloat = ((state.phiPos % 64) + 64) % 64;
+        const activePos = Math.round(posFloat) % 64;
+        const oppPos = (activePos + 32) % 64;
+        const activeAng = -Math.PI / 2 + (posFloat / 64) * Math.PI * 2;
+        const oppAng = activeAng + Math.PI;
+
+        const valOf = p => (p < 32 ? (63 - p) : (p - 32));
+        const valA = valOf(activePos);
+        const valB = valOf(oppPos); // Always equals 63 - valA!
+        const binA = valA.toString(2).padStart(6, "0");
+        const binB = valB.toString(2).padStart(6, "0");
+
+        // 1) Draw all 64 Hexagrams around outer ring, highlighting activePos & oppPos!
         for (let pos = 0; pos < 64; pos++) {
-          // Top semicircle->right: 63..32; Bottom->left opposite: 63 - val (exact antipodal complement!)
-          const hexVal = pos < 32 ? (63 - pos) : (pos - 32);
+          const hexVal = valOf(pos);
           const ang = -Math.PI / 2 + (pos / 64) * Math.PI * 2;
-          const span = (Math.PI * 2 / 64) * 0.38;
+          const isMain = pos === activePos;
+          const isOpp = pos === oppPos;
+          const span = (Math.PI * 2 / 64) * (isMain || isOpp ? 0.46 : 0.36);
+
+          if (isMain || isOpp) {
+            ctx.beginPath();
+            ctx.arc(cx, cy, outerR * 0.87, ang - span * 1.35, ang + span * 1.35);
+            ctx.strokeStyle = isMain ? "rgba(245, 185, 66, 0.32)" : "rgba(56, 189, 248, 0.32)";
+            ctx.lineWidth = outerR * 0.25;
+            ctx.stroke();
+          }
+
           for (let bit = 0; bit < 6; bit++) {
-            const rr = outerR * (0.77 + bit * 0.036);
+            const rr = outerR * (0.76 + bit * 0.037);
             const isYang = (hexVal >> bit) & 1;
-            ctx.strokeStyle = isYang ? "#f5b942" : "rgba(56, 189, 248, 0.48)";
-            ctx.lineWidth = 2.0;
+            ctx.strokeStyle = isMain
+              ? (isYang ? "#fef08a" : "#fb7185")
+              : (isOpp ? (isYang ? "#7dd3fc" : "#c084fc") : (isYang ? "rgba(245,185,66,0.72)" : "rgba(56,189,248,0.34)"));
+            ctx.lineWidth = (isMain || isOpp) ? 2.8 : 1.75;
             if (isYang) {
               ctx.beginPath();
               ctx.arc(cx, cy, rr, ang - span, ang + span);
               ctx.stroke();
             } else {
               ctx.beginPath();
-              ctx.arc(cx, cy, rr, ang - span, ang - span * 0.18);
+              ctx.arc(cx, cy, rr, ang - span, ang - span * 0.2);
               ctx.stroke();
               ctx.beginPath();
-              ctx.arc(cx, cy, rr, ang + span * 0.18, ang + span);
+              ctx.arc(cx, cy, rr, ang + span * 0.2, ang + span);
               ctx.stroke();
             }
           }
         }
 
-        // Subtle antipodal symmetry spokes
-        ctx.strokeStyle = "rgba(255,255,255,0.12)";
+        // 2) Subtle reference crosshairs + Bright Glowing Antipodal Symmetry Laser Diameter
+        ctx.strokeStyle = "rgba(255,255,255,0.09)";
+        ctx.lineWidth = 1;
         ctx.setLineDash([4, 4]);
         for (let d = 0; d < 4; d++) {
           const a = -Math.PI / 2 + (d * Math.PI) / 4;
           ctx.beginPath();
-          ctx.moveTo(cx + outerR * 0.74 * Math.cos(a), cy + outerR * 0.74 * Math.sin(a));
-          ctx.lineTo(cx - outerR * 0.74 * Math.cos(a), cy - outerR * 0.74 * Math.sin(a));
+          ctx.moveTo(cx + outerR * 0.72 * Math.cos(a), cy + outerR * 0.72 * Math.sin(a));
+          ctx.lineTo(cx - outerR * 0.72 * Math.cos(a), cy - outerR * 0.72 * Math.sin(a));
           ctx.stroke();
         }
         ctx.setLineDash([]);
 
-        // Inner Golden Logarithmic Spiral (Phi = 1.6180339887)
+        const ax = cx + outerR * 0.73 * Math.cos(activeAng);
+        const ay = cy + outerR * 0.73 * Math.sin(activeAng);
+        const bx = cx + outerR * 0.73 * Math.cos(oppAng);
+        const by = cy + outerR * 0.73 * Math.sin(oppAng);
+        const beamGrad = ctx.createLinearGradient(ax, ay, bx, by);
+        beamGrad.addColorStop(0, "#f5b942");
+        beamGrad.addColorStop(0.5, "#34d399");
+        beamGrad.addColorStop(1, "#38bdf8");
+        ctx.strokeStyle = beamGrad;
+        ctx.lineWidth = 2.4;
+        ctx.beginPath();
+        ctx.moveTo(ax, ay);
+        ctx.lineTo(bx, by);
+        ctx.stroke();
+
+        // Beam endpoints & Origin Balance Core (31.5 = 1/2!)
+        ctx.beginPath(); ctx.arc(ax, ay, 5.2, 0, Math.PI * 2); ctx.fillStyle = "#f5b942"; ctx.fill();
+        ctx.beginPath(); ctx.arc(bx, by, 5.2, 0, Math.PI * 2); ctx.fillStyle = "#38bdf8"; ctx.fill();
+
+        // 3) Rotating Dual Golden Ratio φ Logarithmic Spirals (Primary + 180° Mirror Twin!)
         const phi = (1 + Math.sqrt(5)) / 2;
         const b = Math.log(phi) / (Math.PI / 2);
+        const rotPhase = (posFloat / 64) * Math.PI * 2;
+        const maxSpiralR = outerR * 0.70;
+        const maxTheta = Math.log(maxSpiralR / 2.2) / b;
+
+        // Mirror Twin Golden Spiral (180° opposite, faint cyan-violet)
         ctx.beginPath();
-        for (let i = 0; i <= 420; i++) {
-          const theta = (i / 420) * (Math.PI * 4.4);
+        for (let i = 0; i <= 320; i++) {
+          const theta = (i / 320) * maxTheta;
           const r = 2.2 * Math.exp(b * theta);
-          if (r > outerR * 0.71) break;
-          const px = cx + r * Math.cos(theta);
-          const py = cy - r * Math.sin(theta);
+          const ang = -Math.PI / 2 + rotPhase + Math.PI + theta;
+          const px = cx + r * Math.cos(ang);
+          const py = cy + r * Math.sin(ang);
+          if (i === 0) ctx.moveTo(px, py);
+          else ctx.lineTo(px, py);
+        }
+        ctx.strokeStyle = "rgba(192, 132, 252, 0.45)";
+        ctx.setLineDash([4, 4]);
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        // Primary Golden Spiral (emerald) + φ quarter-turn scaling beads
+        ctx.beginPath();
+        for (let i = 0; i <= 360; i++) {
+          const theta = (i / 360) * maxTheta;
+          const r = 2.2 * Math.exp(b * theta);
+          const ang = -Math.PI / 2 + rotPhase + theta;
+          const px = cx + r * Math.cos(ang);
+          const py = cy + r * Math.sin(ang);
           if (i === 0) ctx.moveTo(px, py);
           else ctx.lineTo(px, py);
         }
         ctx.strokeStyle = "#34d399";
-        ctx.lineWidth = 2.6;
+        ctx.lineWidth = 2.7;
         ctx.stroke();
 
+        for (let q = 2; q * (Math.PI / 2) <= maxTheta; q++) {
+          const theta = q * (Math.PI / 2);
+          const r = 2.2 * Math.exp(b * theta);
+          const ang = -Math.PI / 2 + rotPhase + theta;
+          ctx.beginPath();
+          ctx.arc(cx + r * Math.cos(ang), cy + r * Math.sin(ang), 3.3, 0, Math.PI * 2);
+          ctx.fillStyle = "#fde68a";
+          ctx.fill();
+        }
+
+        // Center Balance Hub
+        ctx.beginPath();
+        ctx.arc(cx, cy, 5.5, 0, Math.PI * 2);
+        ctx.fillStyle = "#34d399";
+        ctx.fill();
+        ctx.lineWidth = 1.8;
+        ctx.strokeStyle = "#ffffff";
+        ctx.stroke();
+
+        // Corner Labels & Active Pair Readout
         ctx.fillStyle = "#fde68a";
         ctx.font = "bold 11px sans-serif";
         ctx.textAlign = "center";
         ctx.fillText("乾 111111 (63)", cx, cy - outerR - 8);
         ctx.fillStyle = "#38bdf8";
-        ctx.fillText("坤 000000 (0)", cx, cy + outerR + 15);
+        ctx.fillText("坤 000000 (0)", cx, cy + outerR + 16);
+
+        const deg = Math.round((posFloat / 64) * 360) % 360;
+        document.getElementById("spiralNVal").textContent = `#${activePos + 1} / 64 (${deg}°)`;
+        document.getElementById("phiSumBadge").textContent = `${valA} + ${valB} = 63`;
+        document.getElementById("phiPairReadout").innerHTML = lang === "zh"
+          ? `<span style="color:#f5b942;">● 主卦 #${activePos + 1}: ${binA} (${valA})</span><br/><span style="color:#38bdf8;">● 對徑鏡像 #${oppPos + 1}: ${binB} (${valB})</span><br/><span style="color:#34d399;">⚖️ 對稱中點 = (${valA}+${valB})/2 = 31.5（正對應黎曼 1/2 中軸！）</span>`
+          : `<span style="color:#f5b942;">● Hexagram #${activePos + 1}: ${binA} (${valA})</span><br/><span style="color:#38bdf8;">● Opposite Twin #${oppPos + 1}: ${binB} (${valB})</span><br/><span style="color:#34d399;">⚖️ Exact Midpoint = (${valA}+${valB})/2 = 31.5 (Mirrors x = 1/2!)</span>`;
 
         document.getElementById("spiralTitlePill").textContent = lang === "zh"
-          ? "🐚 黃金比例 φ 螺旋 × 先天 64 卦對偶圓環（對徑之和恆等於 63）"
-          : "🐚 Golden φ Spiral × 64 Hexagram Ring (Every Diameter Sums to 63)";
+          ? `🐚 黃金 φ 螺旋 × 64 卦對稱軸（${binA} ↔ ${binB}，和 = 63）`
+          : `🐚 Golden φ Spiral × 64 Hexagrams (${binA} ↔ ${binB}, Sum = 63)`;
       }
     }
 
@@ -1756,8 +1911,10 @@
         const key = el.getAttribute("data-i18n");
         if (I18N[lang][key]) el.innerHTML = I18N[lang][key];
       });
+      syncSpiralSliderUI();
       updateSoundBtnText();
       setPlaying(state.playing);
+      setPhiPlaying(state.phiPlaying);
       scheduleRender();
     }
 
@@ -1839,6 +1996,11 @@
         if (state.t > T_MAX) state.t = T_MIN;
         document.getElementById("tSlider").value = state.t.toFixed(2);
         renderCompass();
+      }
+      if (state.phiPlaying && state.activeTab === "panel-spirals" && state.spiralMode === "phi_iching") {
+        state.phiPos = (state.phiPos + dt * 5.2) % 64;
+        document.getElementById("spiralNSlider").value = state.phiPos.toFixed(2);
+        renderSpirals();
       }
       requestAnimationFrame(animLoop);
     }
@@ -2026,18 +2188,49 @@
     });
 
     // Panel 3 Wiring
+    const phiPlayBtn = document.getElementById("phiPlayBtn");
+    function setPhiPlaying(flag) {
+      state.phiPlaying = flag;
+      phiPlayBtn.innerHTML = flag
+        ? `⏸ <span>${I18N[lang].phiStopBtn}</span>`
+        : `▶ <span>${I18N[lang].phiAutoBtn}</span>`;
+    }
+    phiPlayBtn.addEventListener("click", () => {
+      lastFrameTs = performance.now();
+      setPhiPlaying(!state.phiPlaying);
+    });
+
     document.querySelectorAll(".spiral-mode-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".spiral-mode-btn").forEach(b => b.classList.remove("active-toggle"));
         btn.classList.add("active-toggle");
         state.spiralMode = btn.dataset.smode;
+        if (state.spiralMode !== "phi_iching") setPhiPlaying(false);
+        syncSpiralSliderUI();
         scheduleRender();
       });
     });
+
     document.getElementById("spiralNSlider").addEventListener("input", e => {
-      state.spiralN = parseInt(e.target.value, 10);
+      if (state.spiralMode === "phi_iching") {
+        setPhiPlaying(false);
+        state.phiPos = parseFloat(e.target.value);
+      } else {
+        state.spiralN = parseInt(e.target.value, 10);
+      }
       scheduleRender();
     });
+
+    document.querySelectorAll("[data-phipos]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        setPhiPlaying(false);
+        state.phiPos = parseFloat(btn.dataset.phipos);
+        document.getElementById("spiralNSlider").value = String(state.phiPos);
+        playChime(396 + state.phiPos * 4, false);
+        scheduleRender();
+      });
+    });
+
     document.querySelectorAll("[data-spokes]").forEach(btn => {
       btn.addEventListener("click", () => {
         state.wheelSpokes = parseFloat(btn.dataset.spokes);
@@ -2048,6 +2241,32 @@
         scheduleRender();
       });
     });
+
+    // Direct touch/mouse scrubbing on the 64-Hexagram Golden Ring!
+    const sCanvas = document.getElementById("spiralCanvas");
+    let sDragging = false;
+    function scrubPhiFromPointer(e) {
+      if (state.spiralMode !== "phi_iching") return;
+      const rect = sCanvas.getBoundingClientRect();
+      const dx = (e.clientX - rect.left) - rect.width / 2;
+      const dy = (e.clientY - rect.top) - rect.height / 2;
+      let ang = Math.atan2(dy, dx) + Math.PI / 2;
+      if (ang < 0) ang += Math.PI * 2;
+      state.phiPos = (ang / (Math.PI * 2)) * 64;
+      document.getElementById("spiralNSlider").value = state.phiPos.toFixed(2);
+      scheduleRender();
+    }
+    sCanvas.addEventListener("pointerdown", e => {
+      if (state.spiralMode !== "phi_iching") return;
+      sDragging = true;
+      setPhiPlaying(false);
+      sCanvas.setPointerCapture(e.pointerId);
+      scrubPhiFromPointer(e);
+    });
+    sCanvas.addEventListener("pointermove", e => {
+      if (sDragging) scrubPhiFromPointer(e);
+    });
+    sCanvas.addEventListener("pointerup", () => { sDragging = false; });
 
     // ResizeObserver for zero-reflow responsive canvas sizing
     if (window.ResizeObserver) {
